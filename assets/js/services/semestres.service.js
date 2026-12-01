@@ -4,7 +4,6 @@
  * Cada função devolve os dados ou lança um Error com a mensagem do banco.
  */
 import { supabase } from '../api/supabase.js';
-import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Semestres, do mais recente para o mais antigo.
@@ -70,8 +69,9 @@ export async function abrirPeriodo(id) {
 
 /**
  * Semestre.encerrar() — HU08, RN04. Função transacional do banco; devolve o resultado por oferta.
- * Chamada prevista: supabase.rpc('encerrar_periodo', { p_semestre_id: id })
  */
 export async function encerrarPeriodo(id) {
-    throw naoImplementado('semestres.encerrarPeriodo', 'Fase 7');
+    const { data, error } = await supabase.rpc('encerrar_periodo', { p_semestre_id: Number(id) });
+    if (error) throw error;
+    return data;
 }

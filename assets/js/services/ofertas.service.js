@@ -4,7 +4,6 @@
  * Cada função devolve os dados ou lança um Error com a mensagem do banco.
  */
 import { supabase } from '../api/supabase.js';
-import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Currículo do semestre, com disciplina e professor (HU06, HU09).
@@ -20,10 +19,14 @@ export async function listarPorSemestre(semestreId) {
 
 /**
  * Professor.listarOfertas() — ofertas que o professor leciona (HU13).
- * Chamada prevista: from('ofertas').select('*, disciplina:disciplinas(*), semestre:semestres(*)').eq('professor_id', professorId)
  */
 export async function listarDoProfessor(professorId) {
-    throw naoImplementado('ofertas.listarDoProfessor', 'Fase 7');
+    const { data, error } = await supabase
+        .from('ofertas')
+        .select('*, disciplina:disciplinas(*, curso:cursos(nome)), semestre:semestres(*)')
+        .eq('professor_id', professorId);
+    if (error) throw error;
+    return data.sort((a, b) => a.disciplina.codigo.localeCompare(b.disciplina.codigo));
 }
 
 /**

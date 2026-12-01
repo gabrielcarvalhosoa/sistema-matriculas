@@ -4,7 +4,6 @@
  * Cada função devolve os dados ou lança um Error com a mensagem do banco.
  */
 import { supabase } from '../api/supabase.js';
-import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Aluno.listarMatriculas() — matrículas do aluno logado (HU12).
@@ -39,8 +38,14 @@ export async function cancelar(id) {
 
 /**
  * Professor.listarAlunos() — alunos ativos ou efetivados (HU13).
- * Chamada prevista: from('matriculas').select('status, aluno:perfis(nome, ra, email)').eq('oferta_id', ofertaId)
  */
 export async function listarAlunosDaOferta(ofertaId) {
-    throw naoImplementado('matriculas.listarAlunosDaOferta', 'Fase 7');
+    // Canceladas e não efetivadas não fazem parte da turma.
+    const { data, error } = await supabase
+        .from('matriculas')
+        .select('id, status, aluno:perfis(nome, ra, email)')
+        .eq('oferta_id', Number(ofertaId))
+        .in('status', ['ativa', 'efetivada']);
+    if (error) throw error;
+    return data.sort((a, b) => a.aluno.nome.localeCompare(b.aluno.nome));
 }

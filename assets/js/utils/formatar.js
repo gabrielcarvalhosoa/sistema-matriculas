@@ -35,7 +35,7 @@ const CORES = {
     aprovado: 'success', ativa: 'success', efetivada: 'success', matriculas_abertas: 'success',
     pendente: 'warning', lotada: 'warning', planejamento: 'secondary',
     recusado: 'danger', cancelada: 'danger', nao_efetivada: 'danger',
-    aberta: 'primary', encerrado: 'dark', obrigatoria: 'primary', optativa: 'info',
+    aberta: 'primary', encerrado: 'dark', obrigatoria: 'primary', optativa: 'optativa',
 };
 
 /**

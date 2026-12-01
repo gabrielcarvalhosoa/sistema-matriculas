@@ -7,14 +7,14 @@ import { listar, criar, atualizar, excluir, abrirPeriodo, encerrarPeriodo } from
 import { listarPorSemestre, contarInscritos, criar as criarOferta, excluir as excluirOferta } from '../services/ofertas.service.js';
 import { listar as listarDisciplinas } from '../services/disciplinas.service.js';
 import { listarProfessores } from '../services/perfis.service.js';
-import { validarSemestre, podeAbrir, podeEncerrar } from '../models/semestre.js';
+import { validarSemestre, podeAbrir, podeEncerrar, encerramentoAntecipado } from '../models/semestre.js';
 import { avaliarEncerramento } from '../models/oferta.js';
-import { PAPEL, STATUS_SEMESTRE } from '../models/enums.js';
+import { PAPEL, STATUS_SEMESTRE, STATUS_OFERTA } from '../models/enums.js';
 import { mostrarAlerta, limparAlerta } from '../components/alerta.js';
 import { preencherTabela } from '../components/tabela.js';
 import { confirmar } from '../components/modal-confirmacao.js';
 import { el, escapar, lerFormulario } from '../utils/dom.js';
-import { formatarData } from '../utils/datas.js';
+import { formatarData, hojeISO } from '../utils/datas.js';
 import { badge } from '../utils/formatar.js';
 import { mensagemDeErro } from '../utils/erros.js';
 
@@ -144,6 +144,58 @@ async function abrirMatriculas() {
     }
 }
 
+// ----------------------------------------------------------------------------- encerramento (HU08)
+
+const modalEncerrar = () => window.bootstrap.Modal.getOrCreateInstance(el('modal-encerrar'));
+
+function abrirPreviaEncerramento() {
+    const s = estado.selecionado;
+    const regra = podeEncerrar(s);
+    if (!regra.ok) {
+        mostrarAlerta(el('alerta'), regra.motivo);
+        return;
+    }
+    // Prévia calculada pela mesma regra que o banco aplica (RN04).
+    const previa = estado.ofertas.map((o) => {
+        const inscritos = estado.inscritos.get(o.id) ?? 0;
+        return { oferta: o, inscritos, resultado: avaliarEncerramento(inscritos) };
+    });
+    const ativadas = previa.filter((p) => p.resultado === STATUS_OFERTA.ATIVA).length;
+    el('titulo-modal-encerrar').textContent = `Encerrar período de ${s.identificador}`;
+    el('aviso-antecipado').innerHTML = encerramentoAntecipado(s, hojeISO())
+        ? `<div class="alert alert-warning py-2">O período só termina em <strong>${formatarData(s.fim_matriculas)}</strong>.
+           Encerrando agora, os alunos não poderão mais se matricular nem cancelar.</div>`
+        : '';
+    el('resumo-previa').textContent =
+        `${ativadas} turma(s) serão ativadas e ${previa.length - ativadas} cancelada(s).`;
+    el('tabela-previa').innerHTML = previa.map((p) => `
+        <tr>
+            <td><code>${escapar(p.oferta.disciplina.codigo)}</code> ${escapar(p.oferta.disciplina.nome)}</td>
+            <td class="text-center">${p.inscritos}</td>
+            <td>${badge(p.resultado)}</td>
+        </tr>`).join('');
+    el('botao-confirmar-encerramento').disabled = false;
+    modalEncerrar().show();
+}
+
+async function confirmarEncerramento() {
+    const s = estado.selecionado;
+    const botao = el('botao-confirmar-encerramento');
+    botao.disabled = true;
+    try {
+        const resultado = await encerrarPeriodo(s.id);
+        const ativadas = resultado.filter((r) => r.status_final === STATUS_OFERTA.ATIVA).length;
+        modalEncerrar().hide();
+        mostrarAlerta(el('alerta'),
+            `Período de ${s.identificador} encerrado: ${ativadas} turma(s) ativada(s) e ${resultado.length - ativadas} cancelada(s).`,
+            'success');
+        await carregarSemestres(s.id);
+    } catch (erro) {
+        modalEncerrar().hide();
+        mostrarAlerta(el('alerta'), mensagemDeErro(erro));
+    }
+}
+
 // ----------------------------------------------------------------------------- currículo
 
 function desenharCurriculo() {
@@ -155,7 +207,7 @@ function desenharCurriculo() {
     el('botao-editar-semestre').disabled = !s || s.status === STATUS_SEMESTRE.ENCERRADO;
     el('botao-excluir-semestre').disabled = !emPlanejamento();
     el('botao-abrir').disabled = !emPlanejamento();
-    el('botao-encerrar').disabled = true; // Encerramento: próxima etapa (HU08).
+    el('botao-encerrar').disabled = !podeEncerrar(s ?? {}).ok;
 
     formOferta.querySelectorAll('select, button').forEach((c) => { c.disabled = !emPlanejamento(); });
 
@@ -251,7 +303,8 @@ async function iniciar() {
     el('botao-editar-semestre').addEventListener('click', editarSemestre);
     el('botao-excluir-semestre').addEventListener('click', excluirSemestre);
     el('botao-abrir').addEventListener('click', abrirMatriculas);
-    el('botao-encerrar').title = 'O encerramento do período é implementado na próxima etapa.';
+    el('botao-encerrar').addEventListener('click', abrirPreviaEncerramento);
+    el('botao-confirmar-encerramento').addEventListener('click', confirmarEncerramento);
     formOferta.addEventListener('submit', adicionarOferta);
     el('lista-semestres').addEventListener('click', async (evento) => {
         const item = evento.target.closest('[data-id]');

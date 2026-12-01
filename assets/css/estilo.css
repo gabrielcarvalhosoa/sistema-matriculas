@@ -102,3 +102,10 @@ body[data-protegida] main {
     --bs-code-color: var(--marinho);
 }
 code { font-weight: 600; }
+
+/* Selo "Optativa": azul-acinzentado claro, dentro da identidade (antes era o ciano "info" do Bootstrap). */
+.text-bg-optativa {
+    background-color: #dbe4ef !important;
+    color: var(--marinho) !important;
+    border: 1px solid #b6c6da;
+}

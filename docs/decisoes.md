@@ -23,6 +23,9 @@ Registro das decisões tomadas ao longo do projeto. Toda mudança feita durante 
 | D15 | Migrações | Mudanças no banco depois da instalação vão para `supabase/migracoes/NNN_nome.sql`, que alteram o banco sem apagar dados. O `schema.sql` também recebe a mudança, para instalações novas. |
 | D16 | Confirmação desatualizada | Se o aluno matricular ou cancelar depois de confirmar a inscrição, a tela avisa que a cobrança enviada não corresponde mais às matrículas e pede uma nova confirmação. A regra fica em `NotificacaoCobranca.estaDesatualizada()`. |
 | D17 | Histórico do aluno | O aluno escolhe o semestre numa lista (sem os semestres em planejamento). Em semestres fechados, só vê as matrículas e o status de cada turma (HU12). |
+| D18 | Encerramento antecipado | A secretaria pode encerrar o período antes da data final. A prévia avisa que os alunos não poderão mais se matricular nem cancelar (`Semestre.encerramentoAntecipado()`). |
+| D19 | Semestre padrão do professor | A tela do professor abre no semestre com matrículas abertas; sem ele, no último encerrado (turmas em andamento); só então em planejamento. |
+| D20 | Cor da optativa | O selo "Optativa" usa azul-acinzentado claro com texto azul-marinho, no lugar do ciano padrão do Bootstrap. |
 
 ## Interpretação do enunciado
 
@@ -58,3 +61,4 @@ Registro das decisões tomadas ao longo do projeto. Toda mudança feita durante 
 | 01/12/2026 | 4 | v3 (pendente) | Nova dependência **auth → models**: a guarda usa `estaAprovado()` e `paginaInicial()` de `models/usuario.js`, em vez de repetir a regra. Novo módulo `controllers/pagina-protegida.js`, que prepara todas as páginas internas (guarda + navbar). | Pacotes; tabela método → código (Usuario.estaAprovado, paginaInicial) |
 | 01/12/2026 | 5 | v3 (pendente) | HU03 ganha o critério "A secretaria pode corrigir o nome de um usuário" (D13). Novos métodos `Secretaria.validarNome()` e serviço `perfis.service.renomear()`. Regra de integridade na troca de papel (D14), na migração 001. | Histórias (HU03), classes (Secretaria), tabela método → código, modelo de dados (trigger `validar_perfil`) |
 | 01/12/2026 | 6 | v3 (pendente) | Novo método `NotificacaoCobranca.estaDesatualizada()` (D16). `matriculas.service.listarMinhas` filtra pelo semestre com `!inner`. A página do aluno ganha seletor de semestre (D17). `models/aluno.js` usa `matricula`, `oferta` e `semestre` (dependências dentro do pacote models). | Classes (NotificacaoCobranca), tabela método → código, sequência da matrícula |
+| 01/12/2026 | 7 | v3 (pendente) | Novo método `Semestre.encerramentoAntecipado()` (D18). A tela do professor usa cartões por turma, em vez de acordeão, e só lista matrículas ativas ou efetivadas. Todos os stubs foram implementados, e o utilitário `naoImplementado()` foi removido. | Classes (Semestre), tabela método → código, sequência do encerramento |

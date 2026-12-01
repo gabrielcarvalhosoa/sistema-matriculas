@@ -4,7 +4,6 @@
  * resposta. Não acessam o banco nem a tela.
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
-import { naoImplementado } from '../utils/erros.js';
 import { estaEntre } from '../utils/datas.js';
 import { STATUS_SEMESTRE } from './enums.js';
 
@@ -42,7 +41,10 @@ export function podeAbrir(semestre, totalOfertas) {
  * @returns {{ ok: boolean, motivo?: string }}
  */
 export function podeEncerrar(semestre) {
-    throw naoImplementado('semestre.podeEncerrar', 'Fase 7');
+    if (semestre?.status !== STATUS_SEMESTRE.MATRICULAS_ABERTAS) {
+        return { ok: false, motivo: 'Só é possível encerrar um semestre com matrículas abertas.' };
+    }
+    return { ok: true };
 }
 
 /**
@@ -62,4 +64,15 @@ export function validarSemestre(dados) {
         return { ok: false, motivo: 'O fim das matrículas não pode ser antes do início.' };
     }
     return { ok: true };
+}
+
+/**
+ * O encerramento está sendo feito antes do fim do período? (HU08)
+ * Não impede o encerramento, mas a tela avisa a secretaria.
+ * @param {{ fim_matriculas: string }} semestre
+ * @param {string} hoje
+ * @returns {boolean}
+ */
+export function encerramentoAntecipado(semestre, hoje) {
+    return hoje < semestre.fim_matriculas;
 }

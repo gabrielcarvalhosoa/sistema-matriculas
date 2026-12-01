@@ -4,7 +4,6 @@
  * resposta. Não acessam o banco nem a tela.
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
-import { naoImplementado } from '../utils/erros.js';
 import { STATUS_OFERTA } from './enums.js';
 
 /** Oferta.CAPACIDADE — RN03. */
@@ -40,5 +39,5 @@ export function vagasRestantes(inscritos) {
  * @returns {'ativa'|'cancelada'}
  */
 export function avaliarEncerramento(inscritos) {
-    throw naoImplementado('oferta.avaliarEncerramento', 'Fase 7');
+    return inscritos >= MINIMO_ALUNOS ? STATUS_OFERTA.ATIVA : STATUS_OFERTA.CANCELADA;
 }
