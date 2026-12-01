@@ -33,6 +33,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-1f3a5f?style=for-the-badge&logo=javascript&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-1f3a5f?style=for-the-badge&logo=bootstrap&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_+_Auth-1f3a5f?style=for-the-badge&logo=supabase&logoColor=white)
+[![Licença](https://img.shields.io/github/license/gabrielcarvalhosoa/sistema-matriculas?style=for-the-badge&color=1f3a5f&logo=opensourceinitiative)](#-licença)
 
 | Etapa do enunciado | Situação |
 |--------------------|----------|
@@ -72,8 +73,8 @@
 ---
 
 ## 🔗 Links Úteis
-* 🌐 **Demo Online:** 🚧 *a definir (ver [Deploy](#-deploy))*
-  > 💻 **Descrição:** link para a aplicação publicada.
+* 💻 **Execução:** apenas local, sem versão publicada (ver [Como Executar a Aplicação](#-como-executar-a-aplicação))
+  > 💻 **Descrição:** o projeto roda no computador com `npx serve`, conectado a um projeto gratuito do Supabase.
 * 📖 **Documentação:** [Modelos UML e decisões do projeto](./docs/README.md)
   > 📚 **Descrição:** todas as versões dos diagramas (casos de uso, classes, estados, sequência, dados, pacotes e componentes), as regras de negócio e o histórico de mudanças.
 
@@ -216,7 +217,7 @@ As seguintes ferramentas e bibliotecas são usadas na construção deste projeto
 
 ### ⚙️ Infraestrutura & DevOps
 
-* **Cloud:** Supabase (banco e autenticação); hospedagem do front-end 🚧 *a definir*
+* **Cloud:** Supabase (banco e autenticação). O front-end roda localmente, sem hospedagem
 * **Servidor local:** `npx serve`
 * **Versionamento:** Git e GitHub, com tags para cada versão dos modelos UML
 * **Modelagem:** diagramas UML em Mermaid, exibidos direto pelo GitHub
@@ -275,7 +276,7 @@ O repositório guarda **todas as versões** dos modelos, uma pasta por versão e
 ## 🔧 Instalação e Execução
 
 > [!NOTE]
-> Os arquivos citados nesta seção (`supabase/schema.sql`, `config.js`) são criados na etapa de **Projeto Estrutural**. Os passos serão conferidos quando ela for concluída.
+> Os arquivos citados nesta seção (`supabase/schema.sql`, `config.js`, `serve.json`) são criados na etapa de **Projeto Estrutural**. Os passos serão conferidos quando ela for concluída.
 
 ### Pré-requisitos
 
@@ -292,11 +293,11 @@ Como o projeto não tem etapa de build, não há arquivo `.env`. A configuraçã
 
 | Variável | Descrição | Onde encontrar |
 | :--- | :--- | :--- |
-| `SUPABASE_URL` | URL do projeto Supabase | Painel do Supabase → *Project Settings* → *API* |
-| `SUPABASE_ANON_KEY` | Chave pública (`anon`) | Painel do Supabase → *Project Settings* → *API* |
+| `SUPABASE_URL` | URL do projeto (`https://xxxx.supabase.co`) | Botão **Connect** no topo do projeto, ou **Settings → API Keys** |
+| `SUPABASE_PUBLISHABLE_KEY` | Chave pública (`sb_publishable_...`); em projetos antigos, a chave `anon` | Botão **Connect** no topo do projeto, ou **Settings → API Keys** |
 
 > [!WARNING]
-> A chave `anon` é pública por definição e pode ficar no front-end, porque a segurança está nas políticas RLS. **Nunca** coloque a chave `service_role` no código: ela ignora todas as políticas.
+> A chave *publishable* é pública por definição e pode ficar no front-end, porque a segurança está nas políticas RLS. **Nunca** coloque a chave *secret* (`sb_secret_...`) nem a antiga `service_role` no código: elas ignoram todas as políticas.
 
 ---
 
@@ -305,7 +306,7 @@ Como o projeto não tem etapa de build, não há arquivo `.env`. A configuraçã
 Não há dependências para instalar: Bootstrap e supabase-js vêm por CDN. Basta clonar o repositório:
 
 ```bash
-git clone https://github.com/SEU_USUARIO/sistema-matriculas.git
+git clone https://github.com/gabrielcarvalhosoa/sistema-matriculas.git
 cd sistema-matriculas
 ```
 
@@ -337,7 +338,9 @@ npx serve .
 
 ## 🚀 Deploy
 
-🚧 *A definir.* Como é um site estático, pode ser publicado em serviços gratuitos como GitHub Pages ou Vercel, sem build, apenas com o `config.js` apontando para o projeto Supabase.
+Este projeto **não tem deploy**: por decisão do escopo (ver [docs/decisoes.md](./docs/decisoes.md)), ele é executado apenas localmente, seguindo [Como Executar a Aplicação](#-como-executar-a-aplicação). O banco de dados e a autenticação, porém, ficam na nuvem do Supabase.
+
+Por ser um site estático sem build, uma publicação futura não exigiria mudanças no código: bastaria enviar os arquivos para um serviço como GitHub Pages, com o `config.js` apontando para o mesmo projeto Supabase.
 
 ---
 
@@ -426,7 +429,9 @@ npx serve .
 
 ## 👥 Autores
 
-🚧 *Dados do autor a confirmar.*
+| 👤 Nome | 🖼️ Foto | :octocat: GitHub | 💼 LinkedIn | 📤 Gmail |
+|---------|----------|-----------------|-------------|-----------|
+| Gabriel Carvalho Soares | <div align="center"><img src="https://github.com/gabrielcarvalhosoa.png" width="70px" height="70px"></div> | <div align="center"><a href="https://github.com/gabrielcarvalhosoa"><img src="https://joaopauloaramuni.github.io/image/github6.png" width="50px" height="50px"></a></div> | <div align="center"><a href="https://www.linkedin.com/in/gabrielcarvalhosoa/"><img src="https://joaopauloaramuni.github.io/image/linkedin2.png" width="50px" height="50px"></a></div> | <div align="center"><a href="mailto:gabrielcarvsoa@gmail.com"><img src="https://joaopauloaramuni.github.io/image/gmail3.png" width="50px" height="50px"></a></div> |
 
 ---
 
@@ -453,6 +458,6 @@ npx serve .
 
 ## 📄 Licença
 
-🚧 Este projeto será distribuído sob a **Licença MIT**. O arquivo `LICENSE` será adicionado quando os dados do autor forem confirmados.
+Este projeto é distribuído sob a **[Licença MIT](./LICENSE)**.
 
 ---
