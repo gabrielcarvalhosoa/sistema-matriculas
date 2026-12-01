@@ -1,0 +1,89 @@
+/* =============================================================================
+   Sistema de Matrículas — identidade visual (D01)
+   Institucional sóbria: azul-marinho, branco e cinza; fonte sem serifa.
+   Sobrescreve as variáveis do Bootstrap 5.3 em vez de reescrever componentes.
+   ============================================================================= */
+
+:root {
+    --marinho: #1f3a5f;
+    --marinho-escuro: #162a45;
+    --marinho-claro: #e8eef5;
+    --cinza-fundo: #f4f6f9;
+    --cinza-texto: #5b6675;
+
+    --bs-primary: var(--marinho);
+    --bs-primary-rgb: 31, 58, 95;
+    --bs-link-color: var(--marinho);
+    --bs-link-color-rgb: 31, 58, 95;
+    --bs-link-hover-color: var(--marinho-escuro);
+    --bs-body-bg: var(--cinza-fundo);
+    --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bs-border-radius: 0.5rem;
+}
+
+/* Botões primários no azul-marinho */
+.btn-primary {
+    --bs-btn-bg: var(--marinho);
+    --bs-btn-border-color: var(--marinho);
+    --bs-btn-hover-bg: var(--marinho-escuro);
+    --bs-btn-hover-border-color: var(--marinho-escuro);
+    --bs-btn-active-bg: var(--marinho-escuro);
+    --bs-btn-active-border-color: var(--marinho-escuro);
+    --bs-btn-disabled-bg: var(--marinho);
+    --bs-btn-disabled-border-color: var(--marinho);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--marinho);
+    --bs-btn-border-color: var(--marinho);
+    --bs-btn-hover-bg: var(--marinho);
+    --bs-btn-hover-border-color: var(--marinho);
+    --bs-btn-active-bg: var(--marinho-escuro);
+}
+
+.text-bg-primary { background-color: var(--marinho) !important; }
+
+.bg-marinho { background-color: var(--marinho); }
+.text-marinho { color: var(--marinho); }
+
+/* Foco visível e coerente com a identidade */
+.form-control:focus,
+.form-select:focus {
+    border-color: #6f8bb0;
+    box-shadow: 0 0 0 0.2rem rgba(31, 58, 95, 0.2);
+}
+
+/* Navbar */
+.navbar .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid #fff;
+}
+
+/* Cabeçalhos dos cards e das tabelas */
+.card-header h2 { color: var(--marinho); }
+.table thead th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--cinza-texto);
+}
+
+/* Páginas de acesso (login, cadastro, aguardando) */
+.pagina-acesso {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(160deg, var(--marinho) 0%, var(--marinho-escuro) 45%, var(--cinza-fundo) 45%);
+}
+
+.cartao-acesso {
+    max-width: 420px;
+    margin: 2rem auto;
+}
+
+/* Contadores de matrícula (aluno) */
+.contador {
+    min-width: 7.5rem;
+    border-left: 4px solid var(--marinho);
+}
+.contador strong { font-size: 1.25rem; color: var(--marinho); }

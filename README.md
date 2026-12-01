@@ -26,8 +26,8 @@
 
 ## 🚧 Status do Projeto
 
-![Versão](https://img.shields.io/badge/Versão-v0.2.0-1f3a5f?style=for-the-badge)
-![Modelos UML](https://img.shields.io/badge/Modelos_UML-v1-1f3a5f?style=for-the-badge&logo=mermaid&logoColor=white)
+![Versão](https://img.shields.io/badge/Versão-v0.3.0-1f3a5f?style=for-the-badge)
+![Modelos UML](https://img.shields.io/badge/Modelos_UML-v2-1f3a5f?style=for-the-badge&logo=mermaid&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-1f3a5f?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1f3a5f?style=for-the-badge&logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-1f3a5f?style=for-the-badge&logo=javascript&logoColor=white)
@@ -38,7 +38,7 @@
 | Etapa do enunciado | Situação |
 |--------------------|----------|
 | Modelo de Análise (casos de uso + histórias de usuário) | ✅ Concluída (modelos v1) |
-| Projeto Estrutural (classes + estrutura do projeto com stubs) | 🔄 Diagrama de classes pronto; estrutura do projeto em andamento |
+| Projeto Estrutural (classes + estrutura do projeto com stubs) | ✅ Concluída (modelos v2, banco de dados e estrutura com stubs) |
 | Implementação do protótipo | ⏳ Pendente |
 | Correção dos diagramas | ⏳ Contínua, conforme feedback em aula |
 
@@ -105,7 +105,7 @@ O que torna o projeto interessante é o **alinhamento entre modelo e código**: 
 
 ## 📖 Histórias de Usuário
 
-Formato: **Como** [ator], **quero** [ação], **para** [benefício]. Os casos de uso correspondentes estão em [docs/modelos/v1/01-casos-de-uso.md](./docs/modelos/v1/01-casos-de-uso.md).
+Formato: **Como** [ator], **quero** [ação], **para** [benefício]. Os casos de uso correspondentes estão em [docs/modelos/v2/01-casos-de-uso.md](./docs/modelos/v2/01-casos-de-uso.md).
 
 ### HU01 — Solicitar cadastro (UC01)
 **Como** visitante, **quero** criar uma conta com nome, e-mail e senha, **para** poder acessar o sistema depois de aprovado.
@@ -204,7 +204,7 @@ As seguintes ferramentas e bibliotecas são usadas na construção deste projeto
 ### 💻 Front-end
 
 * **Linguagem:** HTML5, CSS3 e JavaScript ES6+ (ES Modules)
-* **Estilização:** Bootstrap 5 e Bootstrap Icons
+* **Estilização:** Bootstrap 5.3.3 e Bootstrap Icons 1.11.3 (via CDN jsDelivr)
 * **Gerenciamento de Estado:** sessão do Supabase Auth + módulos JavaScript
 * **Build Tool:** nenhuma (arquivos servidos diretamente)
 
@@ -212,7 +212,7 @@ As seguintes ferramentas e bibliotecas são usadas na construção deste projeto
 
 * **Plataforma:** Supabase (Backend as a Service)
 * **Banco de Dados:** PostgreSQL, com regras críticas em triggers e funções
-* **Acesso aos dados:** biblioteca oficial `supabase-js` (API REST gerada pelo Supabase)
+* **Acesso aos dados:** biblioteca oficial `supabase-js` v2 (via CDN), sobre a API REST gerada pelo Supabase
 * **Autenticação e Autorização:** Supabase Auth (e-mail e senha, JWT) + políticas RLS (Row Level Security)
 
 ### ⚙️ Infraestrutura & DevOps
@@ -244,24 +244,24 @@ As seguintes ferramentas e bibliotecas são usadas na construção deste projeto
 
 **Decisões arquiteturais importantes:**
 - **Regras críticas também no banco.** A chave pública (`anon`) do Supabase fica visível no navegador, então qualquer usuário logado poderia chamar a API sem passar pela interface. O limite de 4 + 2, as 60 vagas, o período aberto e as permissões de cada papel são garantidos por triggers e políticas RLS. O JavaScript repete as regras para mostrar mensagens claras.
-- **Sem classes no código.** Cada classe do diagrama é um registro em uma tabela mais um módulo de regras. O mapeamento está no [diagrama de classes](./docs/modelos/v1/03-diagrama-de-classes.md#onde-cada-classe-fica-no-código).
+- **Sem classes no código.** Cada classe do diagrama é um registro em uma tabela mais um módulo de regras. O mapeamento está no [diagrama de classes](./docs/modelos/v2/03-diagrama-de-classes.md#onde-cada-classe-fica-no-código).
 - **Sem dependências circulares** entre pacotes.
 
 **Trade-offs:** sem etapa de build, o projeto é simples de rodar, mas depende de CDN e da conexão com o Supabase. O sistema de cobranças é simulado por uma tabela.
 
 ### Diagramas
 
-Diagramas da versão atual (**v1**) organizados lado a lado. Clique para ampliar.
+Diagramas da versão atual (**v2**) organizados lado a lado. Clique para ampliar.
 
 | Casos de Uso | Diagrama de Classes |
 | :---: | :---: |
-| <a href="./docs/modelos/v1/img/casos-de-uso.png"><img src="./docs/modelos/v1/img/casos-de-uso.png" alt="Diagrama de casos de uso" width="400px"></a> | <a href="./docs/modelos/v1/img/classes.png"><img src="./docs/modelos/v1/img/classes.png" alt="Diagrama de classes" width="400px"></a> |
+| <a href="./docs/modelos/v2/img/casos-de-uso.png"><img src="./docs/modelos/v2/img/casos-de-uso.png" alt="Diagrama de casos de uso" width="400px"></a> | <a href="./docs/modelos/v2/img/classes.png"><img src="./docs/modelos/v2/img/classes.png" alt="Diagrama de classes" width="400px"></a> |
 | **Modelo de Dados (Entidades)** | **Sequência da Matrícula** |
-| <a href="./docs/modelos/v1/img/modelo-de-dados.png"><img src="./docs/modelos/v1/img/modelo-de-dados.png" alt="Modelo de dados" width="400px"></a> | <a href="./docs/modelos/v1/img/sequencia-matricula.png"><img src="./docs/modelos/v1/img/sequencia-matricula.png" alt="Diagrama de sequência da matrícula" width="400px"></a> |
+| <a href="./docs/modelos/v2/img/modelo-de-dados.png"><img src="./docs/modelos/v2/img/modelo-de-dados.png" alt="Modelo de dados" width="400px"></a> | <a href="./docs/modelos/v2/img/sequencia-matricula.png"><img src="./docs/modelos/v2/img/sequencia-matricula.png" alt="Diagrama de sequência da matrícula" width="400px"></a> |
 | **Pacotes** | **Componentes** |
-| <a href="./docs/modelos/v1/img/pacotes.png"><img src="./docs/modelos/v1/img/pacotes.png" alt="Diagrama de pacotes" width="400px"></a> | <a href="./docs/modelos/v1/img/componentes.png"><img src="./docs/modelos/v1/img/componentes.png" alt="Diagrama de componentes" width="400px"></a> |
+| <a href="./docs/modelos/v2/img/pacotes.png"><img src="./docs/modelos/v2/img/pacotes.png" alt="Diagrama de pacotes" width="400px"></a> | <a href="./docs/modelos/v2/img/componentes.png"><img src="./docs/modelos/v2/img/componentes.png" alt="Diagrama de componentes" width="400px"></a> |
 | **Estados da Oferta** | **Estados da Matrícula** |
-| <a href="./docs/modelos/v1/img/estados-oferta.png"><img src="./docs/modelos/v1/img/estados-oferta.png" alt="Estados da oferta" width="400px"></a> | <a href="./docs/modelos/v1/img/estados-matricula.png"><img src="./docs/modelos/v1/img/estados-matricula.png" alt="Estados da matrícula" width="400px"></a> |
+| <a href="./docs/modelos/v2/img/estados-oferta.png"><img src="./docs/modelos/v2/img/estados-oferta.png" alt="Estados da oferta" width="400px"></a> | <a href="./docs/modelos/v2/img/estados-matricula.png"><img src="./docs/modelos/v2/img/estados-matricula.png" alt="Estados da matrícula" width="400px"></a> |
 
 ### Versões dos modelos UML
 
@@ -269,14 +269,12 @@ O repositório guarda **todas as versões** dos modelos, uma pasta por versão e
 
 | Versão | Etapa | Pasta |
 |--------|-------|-------|
-| **v1** (atual) | Modelo de Análise | [docs/modelos/v1](./docs/modelos/v1/README.md) |
+| v1 | Modelo de Análise | [docs/modelos/v1](./docs/modelos/v1/README.md) |
+| **v2** (atual) | Projeto Estrutural | [docs/modelos/v2](./docs/modelos/v2/README.md) |
 
 ---
 
 ## 🔧 Instalação e Execução
-
-> [!NOTE]
-> Os arquivos citados nesta seção (`supabase/schema.sql`, `config.js`, `serve.json`) são criados na etapa de **Projeto Estrutural**. Os passos serão conferidos quando ela for concluída.
 
 ### Pré-requisitos
 
@@ -289,7 +287,7 @@ O repositório guarda **todas as versões** dos modelos, uma pasta por versão e
 
 ### 🔑 Variáveis de Ambiente
 
-Como o projeto não tem etapa de build, não há arquivo `.env`. A configuração fica em `assets/js/config/config.js`:
+Como o projeto não tem etapa de build, não há arquivo `.env`. A configuração fica em `assets/js/config/config.js`, que já aponta para o projeto Supabase deste repositório. Para usar outro projeto, troque os dois valores:
 
 | Variável | Descrição | Onde encontrar |
 | :--- | :--- | :--- |
@@ -314,10 +312,24 @@ cd sistema-matriculas
 
 ### 💾 Inicialização do Banco de Dados (Supabase)
 
-1. No painel do Supabase, abra o **SQL Editor**.
-2. Cole e execute o conteúdo de `supabase/schema.sql`. Ele cria as tabelas, os triggers, as políticas RLS e dados fictícios de exemplo.
-3. Em **Authentication**, confirme que o provedor **Email** está habilitado (ele vem ativo por padrão).
-4. Crie sua conta pela tela de cadastro do sistema e promova-a a secretaria com o comando SQL indicado no próprio `schema.sql`.
+1. **Crie o projeto** em [supabase.com](https://supabase.com/), plano Free. Em *Data access*, deixe **Enable Data API** marcado e **Enable RLS on new tables automatically** marcado. A permissão das tabelas é dada pelo próprio `schema.sql`.
+2. **Desligue a confirmação de e-mail:** *Authentication → Sign In / Providers → Email → Confirm email* desligado → *Save*. No plano Free o Supabase envia poucos e-mails por hora, e as contas de teste ficariam esperando confirmação.
+3. **Crie as tabelas:** abra *SQL Editor → New query*, cole todo o conteúdo de [`supabase/schema.sql`](./supabase/schema.sql) e clique em **Run**. O arquivo cria:
+   - as 7 tabelas do [modelo de dados](./docs/modelos/v2/05-modelo-de-dados.md);
+   - os triggers que garantem as regras de negócio (RN01–RN10);
+   - as permissões (`GRANT`) e as políticas RLS de cada papel;
+   - os dados de exemplo: 2 cursos, 16 disciplinas e o semestre 2027/1, em planejamento.
+4. **Crie sua conta** pela tela *Solicitar cadastro* do sistema (veja [Como Executar a Aplicação](#-como-executar-a-aplicação)) ou pelo painel, em *Authentication → Users → Add user → Create new user*. O perfil é criado automaticamente, como pendente.
+5. **Torne essa conta a primeira secretaria:** numa nova query do SQL Editor, rode o comando abaixo com o seu e-mail:
+
+```sql
+update public.perfis
+   set papel = 'secretaria', status = 'aprovado'
+ where email = 'seu-email@exemplo.com';
+```
+
+> [!WARNING]
+> Rodar o `schema.sql` de novo **apaga todos os dados do sistema** (cursos, matrículas etc.) e recria os dados de exemplo. As contas de login continuam, mas voltam a ficar pendentes, então repita o passo 5.
 
 ---
 
@@ -346,44 +358,52 @@ Por ser um site estático sem build, uma publicação futura não exigiria mudan
 
 ## 📂 Estrutura de Pastas
 
-> [!NOTE]
-> Estrutura prevista, espelhando o [diagrama de pacotes](./docs/modelos/v1/06-pacotes-e-componentes.md). Será confirmada na etapa de Projeto Estrutural.
+A pasta `assets/js/` espelha o [diagrama de pacotes](./docs/modelos/v2/06-pacotes-e-componentes.md).
 
 ```
 .
-├── .gitignore                    # 🧹 Ignora node_modules, .env e arquivos do sistema.
-├── README.md                     # 📘 Documentação principal do projeto.
-├── CONTRIBUTING.md               # 🤝 Guia de contribuição.
-├── LICENSE                       # ⚖️ Licença do projeto.
-├── serve.json                    # ⚙️ Configuração do servidor local (sem clean URLs).
-├── index.html                    # 🔐 Login.
-├── cadastro.html                 # 📝 Solicitação de cadastro.
-├── aguardando.html               # ⏳ Aviso para contas pendentes ou recusadas.
-├── aluno.html                    # 🎒 Matrícula e consulta do aluno.
-├── professor.html                # 👩‍🏫 Turmas e alunos do professor.
-├── secretaria-*.html             # 🗂️ Páginas da secretaria (usuários, cursos, disciplinas, semestres, cobranças).
+├── .gitignore                         # 🧹 Ignora node_modules, .env e arquivos do sistema.
+├── CONTRIBUTING.md                    # 🤝 Guia de contribuição e regra de versionamento dos modelos.
+├── LICENSE                            # ⚖️ Licença MIT.
+├── README.md                          # 📘 Documentação principal do projeto.
+├── package.json                       # 📦 Metadados e script "npm start" (npx serve).
+├── serve.json                         # ⚙️ Servidor local sem clean URLs (mantém ?id= nas URLs).
+│
+├── index.html                         # 🔐 Login (HU02).
+├── cadastro.html                      # 📝 Solicitação de cadastro (HU01).
+├── aguardando.html                    # ⏳ Aviso para contas pendentes ou recusadas.
+├── aluno.html                         # 🎒 Matrícula, cancelamento e confirmação (HU09–HU12).
+├── professor.html                     # 👩‍🏫 Turmas e alunos do professor (HU13).
+├── secretaria-usuarios.html           # 🗂️ Aprovação de cadastros (HU03).
+├── secretaria-cursos.html             # 🗂️ Cursos (HU04).
+├── secretaria-disciplinas.html        # 🗂️ Disciplinas (HU05).
+├── secretaria-semestres.html          # 🗂️ Semestres, currículo e período (HU06–HU08).
+├── secretaria-cobrancas.html          # 🗂️ Notificações de cobrança (HU14).
 │
 ├── /assets
-│   ├── /css                      # 🎨 Estilos próprios (tema azul-marinho sobre o Bootstrap).
-│   ├── /img                      # 🖼️ Logo e imagens.
+│   ├── /css/estilo.css                # 🎨 Tema azul-marinho sobre as variáveis do Bootstrap.
+│   ├── /img                           # 🖼️ Logo (SVG e PNG).
 │   └── /js
-│       ├── /config               # 🔧 URL e chave anon do Supabase.
-│       ├── /api                  # 🔌 Cliente supabase-js.
-│       ├── /auth                 # 🛡️ Sessão e guarda de páginas por papel.
-│       ├── /services             # 🗄️ Acesso às tabelas.
-│       ├── /models               # 🧬 Regras das classes do diagrama.
-│       ├── /components           # 🧱 Componentes de interface.
-│       ├── /controllers          # 🎮 Uma por página.
-│       └── /utils                # 🛠️ Funções utilitárias.
+│       ├── /config/config.js          # 🔧 URL e chave publishable do Supabase.
+│       ├── /api/supabase.js           # 🔌 Cliente único do supabase-js.
+│       ├── /auth                      # 🛡️ sessao.js (cadastro, login, logout) e guarda.js (bloqueio por papel).
+│       ├── /services                  # 🗄️ Um arquivo por tabela: perfis, cursos, disciplinas, semestres,
+│       │                              #    ofertas, matriculas e cobrancas.
+│       ├── /models                    # 🧬 Regras das classes do diagrama (funções puras) e enums.js.
+│       ├── /components                # 🧱 navbar, alerta, tabela e modal de confirmação.
+│       ├── /controllers               # 🎮 Um por página.
+│       └── /utils                     # 🛠️ dom, datas, formatar e erros.
 │
 ├── /supabase
-│   └── schema.sql                # 💾 Tabelas, triggers, políticas RLS e dados de exemplo.
+│   ├── schema.sql                     # 💾 Tabelas, triggers, funções, permissões, RLS e dados de exemplo.
+│   └── /testes                        # 🧪 Testes do schema num PostgreSQL local (opcional).
 │
-└── /docs                         # 📚 Modelos UML (todas as versões) e decisões do projeto.
-    ├── README.md
-    ├── decisoes.md
+└── /docs
+    ├── README.md                      # 📚 Índice e tabela de versões dos modelos.
+    ├── decisoes.md                    # 🧭 Decisões, regras de negócio e histórico de mudanças.
     └── /modelos
-        └── /v1                   # 🗂️ Uma pasta por versão, com os diagramas e as imagens.
+        ├── /v1                        # 🗂️ Modelo de Análise.
+        └── /v2                        # 🗂️ Projeto Estrutural (atual).
 ```
 
 ---
@@ -407,9 +427,25 @@ Por ser um site estático sem build, uma publicação futura não exigiria mudan
 
 ## 🧪 Testes
 
+### Banco de dados (regras de negócio e permissões)
+
+O arquivo [`supabase/testes/testar_schema.py`](./supabase/testes/testar_schema.py) roda o `schema.sql` num PostgreSQL local que imita o Supabase (papéis `anon` e `authenticated`, tabela `auth.users` e função `auth.uid()`, definidos em `simulacao-supabase.sql`). Depois simula cada papel fazendo cada ação. São **64 verificações**, entre elas:
+
+- cadastro cria perfil pendente; ninguém se autopromove; visitante não lê nada;
+- currículo só muda em planejamento; semestre sem ofertas não abre;
+- limites de 4 obrigatórias e 2 optativas; disciplina de outro curso; matrícula duplicada;
+- 60 vagas: a oferta fica lotada no 60º aluno e volta a aberta com um cancelamento;
+- aluno não vê matrículas de colegas, mas vê as vagas; professor só vê os próprios alunos;
+- notificação de cobrança só pela função do banco;
+- encerramento: 3 ou mais inscritos ativam a oferta, menos de 3 cancelam; nada muda depois.
+
+Resultado na última execução: **64/64**. O teste é opcional e exige PostgreSQL instalado. Ele não é necessário para usar o sistema.
+
+### Front-end
+
 🚧 *A definir na etapa de implementação.* O plano é:
 
-- **Testes das regras de negócio:** as funções de `assets/js/models/` são puras (não acessam banco nem tela), então podem ser testadas com o executor nativo do Node (`node --test`), sem instalar nada.
+- **Testes das regras de negócio:** as funções de `assets/js/models/` são puras, então podem ser testadas com o executor nativo do Node (`node --test`), sem instalar nada.
 - **Teste ponta a ponta manual:** roteiro baseado nos critérios de aceitação das histórias de usuário (HU01 a HU14).
 
 ---

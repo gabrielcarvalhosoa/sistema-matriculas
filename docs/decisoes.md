@@ -11,7 +11,11 @@ Registro das decisões tomadas ao longo do projeto. Toda mudança feita durante 
 | D03 | Sistema de cobranças | Sistema externo simulado: ao confirmar a inscrição no semestre, o sistema grava um registro na tabela `notificacoes_cobranca`. A secretaria tem uma tela que lista essas notificações. |
 | D04 | Primeira secretaria | Como ninguém pode se autopromover, a primeira conta de secretaria é definida diretamente no Supabase (comando SQL na Fase 3). |
 | D05 | Deploy | Sem deploy: o front-end roda apenas localmente (`npx serve`). Banco e autenticação ficam no Supabase. |
-| D06 | Chave do Supabase | Usar a chave **publishable** (`sb_publishable_...`), que substitui a antiga `anon` em projetos novos, com os mesmos privilégios. Os modelos v1 dizem "chave anon"; o termo será corrigido na v2. |
+| D06 | Chave do Supabase | Usar a chave **publishable** (`sb_publishable_...`), que substitui a antiga `anon` em projetos novos, com os mesmos privilégios. Os modelos v1 dizem "chave anon"; corrigido na v2. |
+| D07 | Itens da cobrança | A notificação de cobrança é criada pela função `confirmar_inscricao()` do banco, que monta os itens a partir das matrículas ativas. O front-end não pode inserir notificações direto. |
+| D08 | Encerramento | O encerramento do período é uma função do banco (`encerrar_periodo()`) que roda numa única transação: ou tudo é aplicado, ou nada. |
+| D09 | Vagas para o aluno | O aluno não vê as matrículas dos colegas (RLS). As vagas restantes vêm da função `inscritos_por_oferta()`, que devolve só a contagem. |
+| D10 | Dados de exemplo | O `schema.sql` cria 2 cursos, 16 disciplinas e o semestre 2027/1 (matrículas de hoje a hoje + 30 dias). Professores e alunos não entram nos dados de exemplo: são criados pelo cadastro na tela, como no uso real. |
 
 ## Interpretação do enunciado
 
@@ -42,4 +46,5 @@ Registro das decisões tomadas ao longo do projeto. Toda mudança feita durante 
 | Data | Fase | Versão dos modelos | Mudança | Diagramas afetados |
 |------|------|--------------------|---------|--------------------|
 | 30/11/2026 | 2 | v1 | Versão inicial dos modelos. | Todos |
-| 30/11/2026 | 2 | v2 (pendente) | Termo "chave anon" passa a ser "chave publishable" (D06). Entra junto com as mudanças do Projeto Estrutural. | Modelo de dados, pacotes e componentes |
+| 01/12/2026 | 3 | v2 | Termo "chave anon" passa a ser "chave publishable" (D06). | Modelo de dados, pacotes e componentes |
+| 01/12/2026 | 3 | v2 | Novos métodos e tabela método → código; notificação criada pelo banco (D07); sequência do encerramento (D08); função de vagas (D09); constraints, triggers e permissões documentados; setas de pacotes conferidas contra os imports. Detalhes em [modelos/v2](./modelos/v2/README.md). | Classes, ciclo de vida, dados, pacotes e componentes |

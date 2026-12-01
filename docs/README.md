@@ -6,13 +6,13 @@ O enunciado pede que o repositório guarde **todas as versões produzidas dos mo
 
 | Versão | Data | Etapa do enunciado | Resumo | Pasta |
 |--------|------|--------------------|--------|-------|
-| **v1** ⭐ atual | 30/11/2026 | Modelo de Análise | Versão inicial: casos de uso, histórias, classes, estados, dados, pacotes e componentes | [modelos/v1](./modelos/v1/README.md) |
+| v1 | 30/11/2026 | Modelo de Análise | Versão inicial: casos de uso, histórias, classes, estados, dados, pacotes e componentes | [modelos/v1](./modelos/v1/README.md) |
+| **v2** ⭐ atual | 01/12/2026 | Projeto Estrutural | Métodos ligados ao código, sequência do encerramento, triggers e permissões do banco, chave publishable, pacotes conferidos contra os imports | [modelos/v2](./modelos/v2/README.md) |
 
 Versões previstas (podem surgir outras, por exemplo após feedback em aula):
 
 | Versão | Quando |
 |--------|--------|
-| v2 | Projeto Estrutural: ajustes encontrados ao criar a estrutura do projeto e os stubs dos métodos |
 | v3 | Implementação do protótipo: o que mudou para o sistema funcionar |
 | v4 | Correção dos diagramas: ajustes pedidos no feedback em aula |
 
