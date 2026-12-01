@@ -1,22 +1,22 @@
-<!-- README baseado no template do Prof. Dr. João Paulo Aramuni -->
+<!-- README baseado no template do Prof. Dr. João Paulo Aramuni (template_README.md) -->
 
 ---
 
 # 🎓 Sistema de Matrículas 👨‍💻
 
 > [!NOTE]
-> Sistema web para uma universidade informatizar suas matrículas: a secretaria monta o currículo do semestre, os alunos se matriculam dentro do período, os professores consultam suas turmas e o sistema de cobranças é notificado a cada inscrição.
+> Sistema web que informatiza as matrículas de uma universidade: a secretaria monta o currículo do semestre, os alunos se matriculam sozinhos dentro do período, com as regras aplicadas automaticamente, os professores consultam suas turmas e o sistema de cobranças é notificado a cada inscrição.
 
 <table>
   <tr>
     <td width="800px">
       <div align="justify">
-        Este repositório contém o <b>Laboratório 03</b> da disciplina <b>Desenvolvimento de Interfaces Web (DIW)</b> da PUC Minas. O sistema permite que a <i>secretaria</i> mantenha cursos, disciplinas e usuários e gere o currículo de cada semestre; que os <i>alunos</i> se matriculem em até <b>4 disciplinas obrigatórias e 2 optativas</b> durante o período de matrículas; e que os <i>professores</i> consultem os alunos de cada disciplina. Uma disciplina só é ativada com pelo menos <b>3</b> inscritos e aceita no máximo <b>60</b>. O projeto usa HTML5, CSS3, JavaScript e Bootstrap 5, com <b>Supabase</b> (PostgreSQL + Supabase Auth) como banco de dados e autenticação.
+        Este repositório contém o <b>Laboratório 03</b> da disciplina <b>Desenvolvimento de Interfaces Web (DIW)</b> da PUC Minas. O sistema permite que a <i>secretaria</i> mantenha cursos, disciplinas e usuários e gere o currículo de cada semestre; que os <i>alunos</i> se matriculem em até <b>4 disciplinas obrigatórias e 2 optativas</b> durante o período de matrículas; e que os <i>professores</i> consultem os alunos de cada disciplina. Uma disciplina só é ativada com pelo menos <b>3</b> inscritos e aceita no máximo <b>60</b>. O projeto usa <i>HTML5</i>, <i>CSS3</i>, <i>JavaScript</i> e <i>Bootstrap 5</i>, com <b>Supabase</b> (PostgreSQL + Supabase Auth) como banco de dados e autenticação, e mantém <b>todas as versões dos modelos UML</b> no próprio repositório.
       </div>
     </td>
     <td>
       <div>
-        <img src="https://joaopauloaramuni.github.io/image/cc-puc.jpg" alt="Logo do Projeto" width="120px"/>
+        <img src="./assets/img/logo.png" alt="Logo do Sistema de Matrículas" width="120px"/>
       </div>
     </td>
   </tr>
@@ -27,57 +27,78 @@
 ## 🚧 Status do Projeto
 
 ![Versão](https://img.shields.io/badge/Versão-v0.2.0-1f3a5f?style=for-the-badge)
+![Modelos UML](https://img.shields.io/badge/Modelos_UML-v1-1f3a5f?style=for-the-badge&logo=mermaid&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-1f3a5f?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1f3a5f?style=for-the-badge&logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-1f3a5f?style=for-the-badge&logo=javascript&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-1f3a5f?style=for-the-badge&logo=bootstrap&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_+_Auth-1f3a5f?style=for-the-badge&logo=supabase&logoColor=white)
 
-| Etapa | Situação |
-|-------|----------|
-| Modelo de análise (casos de uso + histórias de usuário) | ✅ Concluída |
-| Projeto estrutural (classes + estrutura do projeto com stubs) | 🔄 Diagrama de classes pronto, estrutura em andamento |
+| Etapa do enunciado | Situação |
+|--------------------|----------|
+| Modelo de Análise (casos de uso + histórias de usuário) | ✅ Concluída (modelos v1) |
+| Projeto Estrutural (classes + estrutura do projeto com stubs) | 🔄 Diagrama de classes pronto; estrutura do projeto em andamento |
 | Implementação do protótipo | ⏳ Pendente |
 | Correção dos diagramas | ⏳ Contínua, conforme feedback em aula |
 
 ---
 
 ## 📚 Índice
+- [Links Úteis](#-links-úteis)
 - [Sobre o Projeto](#-sobre-o-projeto)
 - [Funcionalidades Principais](#-funcionalidades-principais)
 - [Histórias de Usuário](#-histórias-de-usuário)
 - [Tecnologias Utilizadas](#-tecnologias-utilizadas)
 - [Arquitetura](#-arquitetura)
-  - [Modelos UML](#modelos-uml)
+  - [Diagramas](#diagramas)
+  - [Versões dos modelos UML](#versões-dos-modelos-uml)
+- [Instalação e Execução](#-instalação-e-execução)
+  - [Pré-requisitos](#pré-requisitos)
+  - [Variáveis de Ambiente](#-variáveis-de-ambiente)
+  - [Instalação de Dependências](#-instalação-de-dependências)
+  - [Inicialização do Banco de Dados (Supabase)](#-inicialização-do-banco-de-dados-supabase)
+  - [Como Executar a Aplicação](#-como-executar-a-aplicação)
+- [Deploy](#-deploy)
+- [Estrutura de Pastas](#-estrutura-de-pastas)
+- [Demonstração](#-demonstração)
+  - [Aplicação Web](#-aplicação-web)
+- [Testes](#-testes)
 - [Documentações utilizadas](#-documentações-utilizadas)
+- [Autores](#-autores)
+- [Contribuição](#-contribuição)
+- [Agradecimentos](#-agradecimentos)
+- [Licença](#-licença)
+
+---
+
+## 🔗 Links Úteis
+* 🌐 **Demo Online:** 🚧 *a definir (ver [Deploy](#-deploy))*
+  > 💻 **Descrição:** link para a aplicação publicada.
+* 📖 **Documentação:** [Modelos UML e decisões do projeto](./docs/README.md)
+  > 📚 **Descrição:** todas as versões dos diagramas (casos de uso, classes, estados, sequência, dados, pacotes e componentes), as regras de negócio e o histórico de mudanças.
 
 ---
 
 ## 📝 Sobre o Projeto
 
-**Por que existe:** a universidade fazia as matrículas sem um sistema e quer informatizar o processo, desde a montagem do currículo até a cobrança.
+- **Por que ele existe:** a universidade fazia as matrículas sem um sistema e quer informatizar o processo, da montagem do currículo até a cobrança.
+- **Qual problema ele resolve:** a secretaria passa a controlar cursos, disciplinas, professores, alunos e currículos em um só lugar; o aluno se matricula sozinho e o sistema aplica as regras (4 obrigatórias + 2 optativas, 60 vagas, mínimo de 3 alunos); o professor sabe quem está nas suas turmas; o sistema de cobranças recebe as disciplinas de cada aluno assim que ele confirma a inscrição.
+- **Qual o contexto:** projeto acadêmico do Laboratório 03 da disciplina DIW (PUC Minas), com dados fictícios.
+- **Onde ele pode ser utilizado:** em qualquer instituição de ensino com matrículas por semestre, mínimo e máximo de alunos por turma e cobrança por disciplina.
 
-**Que problema resolve:**
-- A secretaria passa a controlar em um só lugar cursos, disciplinas, professores, alunos e o currículo de cada semestre.
-- O aluno se matricula sozinho, dentro do período, e o sistema aplica as regras automaticamente: limite de 4 obrigatórias e 2 optativas, 60 vagas por disciplina e mínimo de 3 alunos para a disciplina acontecer.
-- O professor sabe, a qualquer momento, quem está matriculado nas suas disciplinas.
-- O sistema de cobranças recebe a lista de disciplinas de cada aluno assim que ele confirma a inscrição.
-
-**Contexto:** projeto acadêmico do Laboratório 03 da disciplina DIW (PUC Minas), com dados fictícios.
-
-**Regras de negócio e decisões:** estão registradas em [docs/decisoes.md](./docs/decisoes.md).
+O que torna o projeto interessante é o **alinhamento entre modelo e código**: cada classe do diagrama corresponde a uma tabela no Supabase e a um módulo de regras em JavaScript, e cada mudança feita durante o desenvolvimento gera uma nova versão dos modelos. As regras de negócio e as decisões estão em [docs/decisoes.md](./docs/decisoes.md).
 
 ---
 
 ## ✨ Funcionalidades Principais
 
 - 🔐 **Autenticação com Supabase Auth:** cadastro, login e logout. Novas contas ficam pendentes até a secretaria aprovar e definir o papel.
-- 🗂️ **Cadastros da secretaria:** cursos (nome e créditos), disciplinas (obrigatórias ou optativas) e usuários (alunos e professores).
-- 📅 **Currículo e período de matrículas:** criação do semestre, escolha das disciplinas oferecidas e de seus professores, abertura e encerramento do período.
+- 🗂️ **Gerenciamento de CRUD:** cursos (nome e créditos), disciplinas (obrigatórias ou optativas) e usuários (alunos e professores).
+- 📅 **Currículo e período de matrículas:** criação do semestre, escolha das disciplinas oferecidas e dos professores, abertura e encerramento do período.
 - 📝 **Matrícula do aluno:** até 4 obrigatórias e 2 optativas, com controle de vagas (máximo de 60) e cancelamento dentro do período.
 - ✅ **Encerramento automático:** disciplinas com 3 ou mais inscritos são ativadas; as demais são canceladas.
-- 👩‍🏫 **Consulta do professor:** lista de alunos matriculados em cada disciplina que leciona.
-- 💳 **Notificação ao sistema de cobranças:** gerada quando o aluno confirma a inscrição no semestre, com tela de consulta para a secretaria.
+- 👩‍🏫 **Consulta do professor:** alunos matriculados em cada disciplina que leciona.
+- 📨 **Sistema de Notificações:** notificação ao sistema de cobranças quando o aluno confirma a inscrição, com tela de consulta para a secretaria.
 
 ---
 
@@ -177,60 +198,261 @@ Formato: **Como** [ator], **quero** [ação], **para** [benefício]. Os casos de
 
 ## 🛠 Tecnologias Utilizadas
 
+As seguintes ferramentas e bibliotecas são usadas na construção deste projeto. Bootstrap e supabase-js são carregados por CDN, então não há etapa de build.
+
 ### 💻 Front-end
 
-* **Estrutura e lógica:** HTML5, CSS3 e JavaScript (ES Modules, sem etapa de build)
-* **Interface:** Bootstrap 5 e Bootstrap Icons (via CDN)
+* **Linguagem:** HTML5, CSS3 e JavaScript ES6+ (ES Modules)
+* **Estilização:** Bootstrap 5 e Bootstrap Icons
+* **Gerenciamento de Estado:** sessão do Supabase Auth + módulos JavaScript
+* **Build Tool:** nenhuma (arquivos servidos diretamente)
 
-### 🖥️ Back-end (BaaS)
+### 🖥️ Back-end
 
-* **Banco de dados:** Supabase (PostgreSQL), com regras críticas em triggers e permissões em políticas RLS
-* **Autenticação:** Supabase Auth (e-mail e senha)
-* **Acesso:** biblioteca oficial `supabase-js` (via CDN)
+* **Plataforma:** Supabase (Backend as a Service)
+* **Banco de Dados:** PostgreSQL, com regras críticas em triggers e funções
+* **Acesso aos dados:** biblioteca oficial `supabase-js` (API REST gerada pelo Supabase)
+* **Autenticação e Autorização:** Supabase Auth (e-mail e senha, JWT) + políticas RLS (Row Level Security)
 
-### ⚙️ Ferramentas
+### ⚙️ Infraestrutura & DevOps
 
+* **Cloud:** Supabase (banco e autenticação); hospedagem do front-end 🚧 *a definir*
 * **Servidor local:** `npx serve`
+* **Versionamento:** Git e GitHub, com tags para cada versão dos modelos UML
 * **Modelagem:** diagramas UML em Mermaid, exibidos direto pelo GitHub
 
 ---
 
 ## 🏗 Arquitetura
 
-O front-end é estático e fala direto com o Supabase. O código JavaScript é organizado em pacotes, um por responsabilidade, espelhando o diagrama de pacotes:
+**Visão geral:** aplicação web estática (HTML, CSS e JS) que se comunica direto com o Supabase. Não há servidor próprio: o Supabase fornece o banco, a API REST e a autenticação.
 
-- **controllers:** uma por página; liga a interface aos dados.
-- **components:** partes reutilizáveis da interface (navbar, tabelas, modais, alertas).
-- **models:** as regras de negócio de cada classe do diagrama, como funções puras.
-- **services:** consultas e gravações no Supabase, uma por tabela.
-- **auth:** sessão, login e bloqueio de páginas por papel.
-- **api:** o cliente único do `supabase-js`.
-- **utils:** funções genéricas (datas, formatação, DOM).
+**Principais componentes (pacotes em `assets/js/`):**
 
-**Decisão importante:** as regras que não podem ser burladas (limite de 4 + 2, 60 vagas, período aberto, permissões de cada papel) ficam **também no banco**, em triggers e políticas RLS. A chave pública do Supabase fica visível no navegador, então o JavaScript sozinho não protege os dados. Ele repete as regras para mostrar mensagens claras ao usuário.
+| Pacote | Papel |
+|--------|-------|
+| `controllers` | Uma por página; liga a interface aos dados |
+| `components` | Partes reutilizáveis da interface (navbar, tabelas, modais, alertas) |
+| `models` | Regras de negócio de cada classe do diagrama, como funções puras |
+| `services` | Consultas e gravações no Supabase, uma por tabela (padrão *Service Layer*) |
+| `auth` | Sessão, login e bloqueio de páginas por papel |
+| `api` | Cliente único do `supabase-js` |
+| `utils` | Funções genéricas (datas, formatação, DOM) |
 
-### Modelos UML
+**Fluxo de dados:** página → controller → model (valida a regra e explica o erro) → service → supabase-js → PostgreSQL (trigger e RLS validam de novo) → resposta → controller atualiza a tela.
 
-O repositório guarda **todas as versões** dos modelos. A tabela abaixo aponta para a versão atual (**v1**). Versões anteriores, o que mudou em cada uma e como as versões são criadas estão em [docs/README.md](./docs/README.md).
+**Decisões arquiteturais importantes:**
+- **Regras críticas também no banco.** A chave pública (`anon`) do Supabase fica visível no navegador, então qualquer usuário logado poderia chamar a API sem passar pela interface. O limite de 4 + 2, as 60 vagas, o período aberto e as permissões de cada papel são garantidos por triggers e políticas RLS. O JavaScript repete as regras para mostrar mensagens claras.
+- **Sem classes no código.** Cada classe do diagrama é um registro em uma tabela mais um módulo de regras. O mapeamento está no [diagrama de classes](./docs/modelos/v1/03-diagrama-de-classes.md#onde-cada-classe-fica-no-código).
+- **Sem dependências circulares** entre pacotes.
 
-| Modelo | Arquivo |
-|--------|---------|
-| Diagrama de casos de uso | [docs/modelos/v1/01-casos-de-uso.md](./docs/modelos/v1/01-casos-de-uso.md) |
-| Histórias de usuário | [docs/modelos/v1/02-historias-de-usuario.md](./docs/modelos/v1/02-historias-de-usuario.md) |
-| Diagrama de classes | [docs/modelos/v1/03-diagrama-de-classes.md](./docs/modelos/v1/03-diagrama-de-classes.md) |
-| Diagramas de estados e de sequência | [docs/modelos/v1/04-ciclo-de-vida.md](./docs/modelos/v1/04-ciclo-de-vida.md) |
-| Modelo de dados | [docs/modelos/v1/05-modelo-de-dados.md](./docs/modelos/v1/05-modelo-de-dados.md) |
-| Diagramas de pacotes e de componentes | [docs/modelos/v1/06-pacotes-e-componentes.md](./docs/modelos/v1/06-pacotes-e-componentes.md) |
+**Trade-offs:** sem etapa de build, o projeto é simples de rodar, mas depende de CDN e da conexão com o Supabase. O sistema de cobranças é simulado por uma tabela.
+
+### Diagramas
+
+Diagramas da versão atual (**v1**) organizados lado a lado. Clique para ampliar.
+
+| Casos de Uso | Diagrama de Classes |
+| :---: | :---: |
+| <a href="./docs/modelos/v1/img/casos-de-uso.png"><img src="./docs/modelos/v1/img/casos-de-uso.png" alt="Diagrama de casos de uso" width="400px"></a> | <a href="./docs/modelos/v1/img/classes.png"><img src="./docs/modelos/v1/img/classes.png" alt="Diagrama de classes" width="400px"></a> |
+| **Modelo de Dados (Entidades)** | **Sequência da Matrícula** |
+| <a href="./docs/modelos/v1/img/modelo-de-dados.png"><img src="./docs/modelos/v1/img/modelo-de-dados.png" alt="Modelo de dados" width="400px"></a> | <a href="./docs/modelos/v1/img/sequencia-matricula.png"><img src="./docs/modelos/v1/img/sequencia-matricula.png" alt="Diagrama de sequência da matrícula" width="400px"></a> |
+| **Pacotes** | **Componentes** |
+| <a href="./docs/modelos/v1/img/pacotes.png"><img src="./docs/modelos/v1/img/pacotes.png" alt="Diagrama de pacotes" width="400px"></a> | <a href="./docs/modelos/v1/img/componentes.png"><img src="./docs/modelos/v1/img/componentes.png" alt="Diagrama de componentes" width="400px"></a> |
+| **Estados da Oferta** | **Estados da Matrícula** |
+| <a href="./docs/modelos/v1/img/estados-oferta.png"><img src="./docs/modelos/v1/img/estados-oferta.png" alt="Estados da oferta" width="400px"></a> | <a href="./docs/modelos/v1/img/estados-matricula.png"><img src="./docs/modelos/v1/img/estados-matricula.png" alt="Estados da matrícula" width="400px"></a> |
+
+### Versões dos modelos UML
+
+O repositório guarda **todas as versões** dos modelos, uma pasta por versão em `docs/modelos/`. O que mudou em cada versão e como as versões são criadas está em [docs/README.md](./docs/README.md).
+
+| Versão | Etapa | Pasta |
+|--------|-------|-------|
+| **v1** (atual) | Modelo de Análise | [docs/modelos/v1](./docs/modelos/v1/README.md) |
+
+---
+
+## 🔧 Instalação e Execução
+
+> [!NOTE]
+> Os arquivos citados nesta seção (`supabase/schema.sql`, `config.js`) são criados na etapa de **Projeto Estrutural**. Os passos serão conferidos quando ela for concluída.
+
+### Pré-requisitos
+
+* **Git**
+* **Node.js:** versão LTS (v18 ou superior), apenas para rodar o servidor local com `npx serve`
+* **Conta gratuita no [Supabase](https://supabase.com/)**, com um projeto criado
+* **Navegador** atualizado (Chrome, Edge ou Firefox)
+
+---
+
+### 🔑 Variáveis de Ambiente
+
+Como o projeto não tem etapa de build, não há arquivo `.env`. A configuração fica em `assets/js/config/config.js`:
+
+| Variável | Descrição | Onde encontrar |
+| :--- | :--- | :--- |
+| `SUPABASE_URL` | URL do projeto Supabase | Painel do Supabase → *Project Settings* → *API* |
+| `SUPABASE_ANON_KEY` | Chave pública (`anon`) | Painel do Supabase → *Project Settings* → *API* |
+
+> [!WARNING]
+> A chave `anon` é pública por definição e pode ficar no front-end, porque a segurança está nas políticas RLS. **Nunca** coloque a chave `service_role` no código: ela ignora todas as políticas.
+
+---
+
+### 📦 Instalação de Dependências
+
+Não há dependências para instalar: Bootstrap e supabase-js vêm por CDN. Basta clonar o repositório:
+
+```bash
+git clone https://github.com/SEU_USUARIO/sistema-matriculas.git
+cd sistema-matriculas
+```
+
+---
+
+### 💾 Inicialização do Banco de Dados (Supabase)
+
+1. No painel do Supabase, abra o **SQL Editor**.
+2. Cole e execute o conteúdo de `supabase/schema.sql`. Ele cria as tabelas, os triggers, as políticas RLS e dados fictícios de exemplo.
+3. Em **Authentication**, confirme que o provedor **Email** está habilitado (ele vem ativo por padrão).
+4. Crie sua conta pela tela de cadastro do sistema e promova-a a secretaria com o comando SQL indicado no próprio `schema.sql`.
+
+---
+
+### ⚡ Como Executar a Aplicação
+
+Na raiz do projeto:
+
+```bash
+npx serve .
+```
+
+🎨 *A aplicação estará disponível no endereço mostrado no terminal (normalmente **http://localhost:3000**).*
+
+> [!IMPORTANT]
+> Use `npx serve`, não `npm serve`. O arquivo `serve.json` desativa as *clean URLs* para não perder parâmetros como `?id=` na navegação.
+
+---
+
+## 🚀 Deploy
+
+🚧 *A definir.* Como é um site estático, pode ser publicado em serviços gratuitos como GitHub Pages ou Vercel, sem build, apenas com o `config.js` apontando para o projeto Supabase.
+
+---
+
+## 📂 Estrutura de Pastas
+
+> [!NOTE]
+> Estrutura prevista, espelhando o [diagrama de pacotes](./docs/modelos/v1/06-pacotes-e-componentes.md). Será confirmada na etapa de Projeto Estrutural.
+
+```
+.
+├── .gitignore                    # 🧹 Ignora node_modules, .env e arquivos do sistema.
+├── README.md                     # 📘 Documentação principal do projeto.
+├── CONTRIBUTING.md               # 🤝 Guia de contribuição.
+├── LICENSE                       # ⚖️ Licença do projeto.
+├── serve.json                    # ⚙️ Configuração do servidor local (sem clean URLs).
+├── index.html                    # 🔐 Login.
+├── cadastro.html                 # 📝 Solicitação de cadastro.
+├── aguardando.html               # ⏳ Aviso para contas pendentes ou recusadas.
+├── aluno.html                    # 🎒 Matrícula e consulta do aluno.
+├── professor.html                # 👩‍🏫 Turmas e alunos do professor.
+├── secretaria-*.html             # 🗂️ Páginas da secretaria (usuários, cursos, disciplinas, semestres, cobranças).
+│
+├── /assets
+│   ├── /css                      # 🎨 Estilos próprios (tema azul-marinho sobre o Bootstrap).
+│   ├── /img                      # 🖼️ Logo e imagens.
+│   └── /js
+│       ├── /config               # 🔧 URL e chave anon do Supabase.
+│       ├── /api                  # 🔌 Cliente supabase-js.
+│       ├── /auth                 # 🛡️ Sessão e guarda de páginas por papel.
+│       ├── /services             # 🗄️ Acesso às tabelas.
+│       ├── /models               # 🧬 Regras das classes do diagrama.
+│       ├── /components           # 🧱 Componentes de interface.
+│       ├── /controllers          # 🎮 Uma por página.
+│       └── /utils                # 🛠️ Funções utilitárias.
+│
+├── /supabase
+│   └── schema.sql                # 💾 Tabelas, triggers, políticas RLS e dados de exemplo.
+│
+└── /docs                         # 📚 Modelos UML (todas as versões) e decisões do projeto.
+    ├── README.md
+    ├── decisoes.md
+    └── /modelos
+        └── /v1                   # 🗂️ Uma pasta por versão, com os diagramas e as imagens.
+```
+
+---
+
+## 🎥 Demonstração
+
+### 🌐 Aplicação Web
+
+🚧 *As capturas de tela serão adicionadas ao final da implementação.*
+
+| Tela | Captura de Tela |
+| :---: | :---: |
+| **Login** | **Matrícula do Aluno** |
+| 🚧 | 🚧 |
+| **Turmas do Professor** | **Currículo do Semestre (Secretaria)** |
+| 🚧 | 🚧 |
+| **Encerramento do Período** | **Notificações de Cobrança** |
+| 🚧 | 🚧 |
+
+---
+
+## 🧪 Testes
+
+🚧 *A definir na etapa de implementação.* O plano é:
+
+- **Testes das regras de negócio:** as funções de `assets/js/models/` são puras (não acessam banco nem tela), então podem ser testadas com o executor nativo do Node (`node --test`), sem instalar nada.
+- **Teste ponta a ponta manual:** roteiro baseado nos critérios de aceitação das histórias de usuário (HU01 a HU14).
 
 ---
 
 ## 🔗 Documentações utilizadas
 
-* 📖 **Interface:** [Documentação do Bootstrap 5](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
-* 📖 **Banco de dados:** [Documentação do Supabase](https://supabase.com/docs)
-* 📖 **Biblioteca JavaScript:** [Referência do supabase-js](https://supabase.com/docs/reference/javascript/introduction)
-* 📖 **Autenticação:** [Supabase Auth](https://supabase.com/docs/guides/auth)
-* 📖 **Diagramas:** [Documentação do Mermaid](https://mermaid.js.org/intro/)
-* 📖 **Material da disciplina:** [Repositório de DIW do Prof. João Paulo Aramuni](https://github.com/joaopauloaramuni/desenvolvimento-de-interfaces-web)
+* 📖 **Interface:** [Documentação do **Bootstrap 5**](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
+* 📖 **Banco de dados:** [Documentação do **Supabase**](https://supabase.com/docs)
+* 📖 **Biblioteca JavaScript:** [Referência do **supabase-js**](https://supabase.com/docs/reference/javascript/introduction)
+* 📖 **Autenticação:** [**Supabase Auth**](https://supabase.com/docs/guides/auth)
+* 📖 **Segurança:** [**Row Level Security** no Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security)
+* 📖 **Diagramas:** [Documentação do **Mermaid**](https://mermaid.js.org/intro/)
+* 📖 **Guia de Estilo:** [**Conventional Commits** (Padrão de Mensagens)](https://www.conventionalcommits.org/en/v1.0.0/)
+* 📖 **Documentação Interna:** [Modelos UML e decisões do projeto](./docs/README.md)
+
+---
+
+## 👥 Autores
+
+🚧 *Dados do autor a confirmar.*
+
+---
+
+## 🤝 Contribuição
+
+1.  Faça um `fork` do projeto.
+2.  Crie uma branch para sua feature (`git checkout -b feature/minha-feature`).
+3.  Faça commit das suas mudanças (`git commit -m 'feat: adiciona nova funcionalidade X'`). **(Utilize [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/))**
+4.  Faça o `push` para a branch (`git push origin feature/minha-feature`).
+5.  Abra um **Pull Request (PR)**.
+
+> [!IMPORTANT]
+> 📝 **Regras:** verifique o arquivo [`CONTRIBUTING.md`](./CONTRIBUTING.md) para o padrão de código e, principalmente, para a regra de **versionamento dos modelos UML**.
+
+---
+
+## 🙏 Agradecimentos
+
+* [**Prof. Dr. João Paulo Aramuni**](https://github.com/joaopauloaramuni) - Pelos ensinamentos em **Desenvolvimento de Interfaces Web** e pelo template de documentação usado neste projeto.
+* [**PUC Minas**](https://www.pucminas.br/) - Pelo apoio institucional e pela estrutura acadêmica.
+* [**Supabase**](https://supabase.com/docs) e [**Bootstrap**](https://getbootstrap.com/) - Pelas documentações abertas que serviram de base para a implementação.
+
+---
+
+## 📄 Licença
+
+🚧 Este projeto será distribuído sob a **Licença MIT**. O arquivo `LICENSE` será adicionado quando os dados do autor forem confirmados.
 
 ---

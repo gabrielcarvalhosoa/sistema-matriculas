@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="#1f3a5f"/>
+  <!-- capelo -->
+  <polygon points="128,52 220,96 128,140 36,96" fill="#ffffff"/>
+  <path d="M76 116 v34 c0 18 104 18 104 0 v-34 l-52 25 z" fill="#d9dee5"/>
+  <line x1="204" y1="104" x2="204" y2="150" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="204" cy="156" r="8" fill="#ffffff"/>
+  <!-- selo de confirmação -->
+  <circle cx="128" cy="196" r="30" fill="#ffffff"/>
+  <path d="M113 196 l10 10 l20 -21" fill="none" stroke="#1f3a5f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
