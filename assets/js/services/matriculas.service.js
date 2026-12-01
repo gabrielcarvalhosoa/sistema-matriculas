@@ -8,26 +8,33 @@ import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Aluno.listarMatriculas() — matrículas do aluno logado (HU12).
- * Chamada prevista: from('matriculas').select('*, oferta:ofertas(*, disciplina:disciplinas(*), professor:perfis(nome))')
  */
 export async function listarMinhas(semestreId) {
-    throw naoImplementado('matriculas.listarMinhas', 'Fase 6');
+    // "!inner" faz o filtro pelo semestre da oferta valer para a matrícula.
+    // O RLS do banco já garante que só voltam as matrículas do aluno logado.
+    const { data, error } = await supabase
+        .from('matriculas')
+        .select('*, oferta:ofertas!inner(*, disciplina:disciplinas(*), professor:perfis(nome))')
+        .eq('oferta.semestre_id', Number(semestreId))
+        .order('criada_em');
+    if (error) throw error;
+    return data;
 }
 
 /**
  * Aluno.matricular() — HU09. O aluno é o usuário logado (padrão auth.uid() no banco).
- * Chamada prevista: from('matriculas').insert({ oferta_id: ofertaId })
  */
 export async function matricular(ofertaId) {
-    throw naoImplementado('matriculas.matricular', 'Fase 6');
+    const { error } = await supabase.from('matriculas').insert({ oferta_id: Number(ofertaId) });
+    if (error) throw error;
 }
 
 /**
  * Aluno.cancelarMatricula() / Matricula.cancelar() — HU10.
- * Chamada prevista: from('matriculas').update({ status: 'cancelada' }).eq('id', id)
  */
 export async function cancelar(id) {
-    throw naoImplementado('matriculas.cancelar', 'Fase 6');
+    const { error } = await supabase.from('matriculas').update({ status: 'cancelada' }).eq('id', Number(id));
+    if (error) throw error;
 }
 
 /**

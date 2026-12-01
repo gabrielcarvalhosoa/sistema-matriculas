@@ -4,7 +4,12 @@
  * resposta. Não acessam o banco nem a tela.
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
-import { naoImplementado } from '../utils/erros.js';
+import { STATUS_MATRICULA } from './enums.js';
+
+// Diagrama de estados da matrícula: de ATIVA saem as três transições possíveis.
+const TRANSICOES = {
+    [STATUS_MATRICULA.ATIVA]: [STATUS_MATRICULA.CANCELADA, STATUS_MATRICULA.EFETIVADA, STATUS_MATRICULA.NAO_EFETIVADA],
+};
 
 /**
  * A matrícula conta para limites e vagas? (status ATIVA)
@@ -12,7 +17,7 @@ import { naoImplementado } from '../utils/erros.js';
  * @returns {boolean}
  */
 export function estaAtiva(matricula) {
-    throw naoImplementado('matricula.estaAtiva', 'Fase 6');
+    return matricula?.status === STATUS_MATRICULA.ATIVA;
 }
 
 /**
@@ -24,5 +29,5 @@ export function estaAtiva(matricula) {
  * @returns {boolean}
  */
 export function transicaoPermitida(de, para) {
-    throw naoImplementado('matricula.transicaoPermitida', 'Fase 6');
+    return (TRANSICOES[de] ?? []).includes(para);
 }

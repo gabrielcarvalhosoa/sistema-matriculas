@@ -26,7 +26,7 @@
 
 ## 🚧 Status do Projeto
 
-![Versão](https://img.shields.io/badge/Versão-v0.5.0-1f3a5f?style=for-the-badge)
+![Versão](https://img.shields.io/badge/Versão-v0.6.0-1f3a5f?style=for-the-badge)
 ![Modelos UML](https://img.shields.io/badge/Modelos_UML-v2-1f3a5f?style=for-the-badge&logo=mermaid&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-1f3a5f?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1f3a5f?style=for-the-badge&logo=css&logoColor=white)
@@ -39,7 +39,7 @@
 |--------------------|----------|
 | Modelo de Análise (casos de uso + histórias de usuário) | ✅ Concluída (modelos v1) |
 | Projeto Estrutural (classes + estrutura do projeto com stubs) | ✅ Concluída (modelos v2, banco de dados e estrutura com stubs) |
-| Implementação do protótipo | 🔄 Em andamento: autenticação e painel da secretaria concluídos (usuários, cursos, disciplinas, currículo e abertura do período) |
+| Implementação do protótipo | 🔄 Em andamento: autenticação, painel da secretaria, matrícula do aluno e cobranças concluídos. Falta o encerramento do período e a tela do professor |
 | Correção dos diagramas | ⏳ Contínua, conforme feedback em aula |
 
 ---
@@ -99,7 +99,8 @@ O que torna o projeto interessante é o **alinhamento entre modelo e código**: 
 - 📝 **Matrícula do aluno:** até 4 obrigatórias e 2 optativas, com controle de vagas (máximo de 60) e cancelamento dentro do período.
 - ✅ **Encerramento automático:** disciplinas com 3 ou mais inscritos são ativadas; as demais são canceladas.
 - 👩‍🏫 **Consulta do professor:** alunos matriculados em cada disciplina que leciona.
-- 📨 **Sistema de Notificações:** notificação ao sistema de cobranças quando o aluno confirma a inscrição, com tela de consulta para a secretaria.
+- 📨 **Sistema de Notificações:** notificação ao sistema de cobranças quando o aluno confirma a inscrição, com aviso quando a confirmação fica desatualizada e tela de consulta para a secretaria.
+- 🗓️ **Histórico do aluno:** matrículas e status das turmas de semestres anteriores.
 
 ---
 
@@ -464,6 +465,7 @@ npm test
 |---------|-------------|--------|
 | [`tests/models/usuario.test.js`](./tests/models/usuario.test.js) | Aprovação (RN08), página inicial por papel (HU02) e validação do cadastro (HU01) | 6 |
 | [`tests/models/secretaria.test.js`](./tests/models/secretaria.test.js) | Aprovação com nome, curso e RA (HU03), cursos (HU04), disciplinas (HU05), semestre e abertura do período (HU06, HU07, RN02) | 9 |
+| [`tests/models/aluno.test.js`](./tests/models/aluno.test.js) | Limites 4 + 2 (RN01), período (RN02), vagas (RN03), curso (RN05), duplicada (RN06), cancelamento (HU10), confirmação (HU11, RN07), ciclo de vida da matrícula e resumo da cobrança | 12 |
 
 ### Teste ponta a ponta
 

@@ -92,3 +92,13 @@
 body[data-protegida] main {
     visibility: hidden;
 }
+
+/* Componentes do Bootstrap que não herdam --bs-primary (vistos no teste real). */
+.list-group {
+    --bs-list-group-active-bg: var(--marinho);
+    --bs-list-group-active-border-color: var(--marinho);
+}
+:root {
+    --bs-code-color: var(--marinho);
+}
+code { font-weight: 600; }

@@ -4,7 +4,12 @@
  * resposta. Não acessam o banco nem a tela.
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
-import { naoImplementado } from '../utils/erros.js';
+import { LIMITE_POR_TIPO, TIPO_DISCIPLINA } from './enums.js';
+import { estaAtiva } from './matricula.js';
+import { temVaga } from './oferta.js';
+import { estaComMatriculasAbertas } from './semestre.js';
+
+const NOME_DO_TIPO = { [TIPO_DISCIPLINA.OBRIGATORIA]: 'obrigatórias', [TIPO_DISCIPLINA.OPTATIVA]: 'optativas' };
 
 /**
  * Aluno.contarPorTipo() — quantas matrículas ATIVAS o aluno tem de cada tipo (HU12).
@@ -12,7 +17,11 @@ import { naoImplementado } from '../utils/erros.js';
  * @returns {{ obrigatoria: number, optativa: number }}
  */
 export function contarPorTipo(matriculas) {
-    throw naoImplementado('aluno.contarPorTipo', 'Fase 6');
+    const contagem = { [TIPO_DISCIPLINA.OBRIGATORIA]: 0, [TIPO_DISCIPLINA.OPTATIVA]: 0 };
+    for (const m of matriculas) {
+        if (estaAtiva(m)) contagem[m.oferta.disciplina.tipo] += 1;
+    }
+    return contagem;
 }
 
 /**
@@ -29,7 +38,19 @@ export function contarPorTipo(matriculas) {
  * @returns {{ ok: boolean, motivo?: string }}
  */
 export function podeMatricular({ aluno, oferta, inscritos, matriculasAtivas, semestre, hoje }) {
-    throw naoImplementado('aluno.podeMatricular', 'Fase 6');
+    if (!estaComMatriculasAbertas(semestre, hoje)) return { ok: false, motivo: 'Fora do período de matrículas.' };
+    if (oferta.disciplina.curso_id !== aluno.curso_id) {
+        return { ok: false, motivo: 'A disciplina não pertence ao seu curso.' };
+    }
+    if (matriculasAtivas.some((m) => estaAtiva(m) && m.oferta_id === oferta.id)) {
+        return { ok: false, motivo: 'Você já está matriculado nesta disciplina.' };
+    }
+    if (!temVaga(oferta, inscritos)) return { ok: false, motivo: 'Turma lotada.' };
+    const tipo = oferta.disciplina.tipo;
+    if (contarPorTipo(matriculasAtivas)[tipo] >= LIMITE_POR_TIPO[tipo]) {
+        return { ok: false, motivo: `Limite de ${LIMITE_POR_TIPO[tipo]} ${NOME_DO_TIPO[tipo]} atingido.` };
+    }
+    return { ok: true };
 }
 
 /**
@@ -40,7 +61,9 @@ export function podeMatricular({ aluno, oferta, inscritos, matriculasAtivas, sem
  * @returns {{ ok: boolean, motivo?: string }}
  */
 export function podeCancelar(matricula, semestre, hoje) {
-    throw naoImplementado('aluno.podeCancelar', 'Fase 6');
+    if (!estaAtiva(matricula)) return { ok: false, motivo: 'Só matrículas ativas podem ser canceladas.' };
+    if (!estaComMatriculasAbertas(semestre, hoje)) return { ok: false, motivo: 'Fora do período de matrículas.' };
+    return { ok: true };
 }
 
 /**
@@ -52,5 +75,9 @@ export function podeCancelar(matricula, semestre, hoje) {
  * @returns {{ ok: boolean, motivo?: string }}
  */
 export function podeConfirmarInscricao(matriculasAtivas, semestre, hoje) {
-    throw naoImplementado('aluno.podeConfirmarInscricao', 'Fase 6');
+    if (!estaComMatriculasAbertas(semestre, hoje)) return { ok: false, motivo: 'Fora do período de matrículas.' };
+    if (!matriculasAtivas.some(estaAtiva)) {
+        return { ok: false, motivo: 'Matricule-se em pelo menos uma disciplina para confirmar.' };
+    }
+    return { ok: true };
 }

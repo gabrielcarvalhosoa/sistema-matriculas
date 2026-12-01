@@ -16,9 +16,13 @@
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
             <div>
                 <h1 class="h3 mb-1">Matrícula</h1>
-                <p class="text-muted mb-0" id="info-semestre">Semestre: —</p>
+                <p class="text-muted mb-0" id="info-semestre">Carregando...</p>
             </div>
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-wrap align-items-end gap-2">
+                <div>
+                    <label for="filtro-semestre" class="form-label small mb-1">Semestre</label>
+                    <select class="form-select" id="filtro-semestre"></select>
+                </div>
                 <div class="contador card text-center px-3 py-2">
                     <span class="small text-muted">Obrigatórias</span>
                     <strong id="contador-obrigatorias">0 / 4</strong>
@@ -31,19 +35,22 @@
         </div>
         <div id="alerta"></div>
 
-        <section class="card shadow-sm mb-4" aria-labelledby="titulo-ofertas">
+        <section class="card shadow-sm mb-4" aria-labelledby="titulo-ofertas" id="secao-ofertas">
             <div class="card-header bg-white"><h2 class="h5 mb-0" id="titulo-ofertas">Disciplinas oferecidas</h2></div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light"><tr><th>Código</th><th>Disciplina</th><th>Tipo</th><th>Professor</th><th class="text-center">Vagas</th><th class="text-end">Ação</th></tr></thead>
-                    <tbody id="tabela-ofertas"><tr><td colspan="6" class="text-center text-muted py-4">Os dados aparecem aqui a partir da Fase 6.</td></tr></tbody>
+                    <tbody id="tabela-ofertas"><tr><td colspan="6" class="text-center text-muted py-4">Carregando...</td></tr></tbody>
                 </table>
             </div>
         </section>
 
         <section class="card shadow-sm" aria-labelledby="titulo-minhas">
             <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <h2 class="h5 mb-0" id="titulo-minhas">Minhas matrículas</h2>
+                <div>
+                    <h2 class="h5 mb-0" id="titulo-minhas">Minhas matrículas</h2>
+                    <p class="small mb-0" id="info-confirmacao"></p>
+                </div>
                 <button type="button" class="btn btn-primary btn-sm" id="botao-confirmar" disabled>
                     <i class="bi bi-send-check me-1" aria-hidden="true"></i>Confirmar inscrição
                 </button>
@@ -51,7 +58,7 @@
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead class="table-light"><tr><th>Disciplina</th><th>Tipo</th><th>Professor</th><th>Matrícula</th><th>Turma</th><th class="text-end">Ação</th></tr></thead>
-                    <tbody id="tabela-minhas"><tr><td colspan="6" class="text-center text-muted py-4">Os dados aparecem aqui a partir da Fase 6.</td></tr></tbody>
+                    <tbody id="tabela-minhas"><tr><td colspan="6" class="text-center text-muted py-4">Carregando...</td></tr></tbody>
                 </table>
             </div>
         </section>

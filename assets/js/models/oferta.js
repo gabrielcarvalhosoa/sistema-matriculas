@@ -5,6 +5,7 @@
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
 import { naoImplementado } from '../utils/erros.js';
+import { STATUS_OFERTA } from './enums.js';
 
 /** Oferta.CAPACIDADE — RN03. */
 export const CAPACIDADE = 60;
@@ -19,7 +20,7 @@ export const MINIMO_ALUNOS = 3;
  * @returns {boolean}
  */
 export function temVaga(oferta, inscritos) {
-    throw naoImplementado('oferta.temVaga', 'Fase 6');
+    return oferta?.status === STATUS_OFERTA.ABERTA && inscritos < CAPACIDADE;
 }
 
 /**
@@ -28,7 +29,7 @@ export function temVaga(oferta, inscritos) {
  * @returns {number}
  */
 export function vagasRestantes(inscritos) {
-    throw naoImplementado('oferta.vagasRestantes', 'Fase 6');
+    return Math.max(0, CAPACIDADE - inscritos);
 }
 
 /**

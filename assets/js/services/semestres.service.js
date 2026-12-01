@@ -18,10 +18,12 @@ export async function listar() {
 
 /**
  * O semestre com matrículas abertas, ou null (I03).
- * Chamada prevista: from('semestres').select().eq('status', 'matriculas_abertas').maybeSingle()
  */
 export async function obterComMatriculasAbertas() {
-    throw naoImplementado('semestres.obterComMatriculasAbertas', 'Fase 6');
+    const { data, error } = await supabase
+        .from('semestres').select('*').eq('status', 'matriculas_abertas').maybeSingle();
+    if (error) throw error;
+    return data;
 }
 
 /**

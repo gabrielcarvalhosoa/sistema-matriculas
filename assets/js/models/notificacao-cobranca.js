@@ -4,7 +4,8 @@
  * resposta. Não acessam o banco nem a tela.
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
-import { naoImplementado } from '../utils/erros.js';
+import { TIPO_DISCIPLINA } from './enums.js';
+import { estaAtiva } from './matricula.js';
 
 /**
  * Resumo de uma notificação para a tela de cobranças (HU14).
@@ -13,5 +14,25 @@ import { naoImplementado } from '../utils/erros.js';
  * @returns {{ total: number, obrigatorias: number, optativas: number }}
  */
 export function resumir(notificacao) {
-    throw naoImplementado('notificacaoCobranca.resumir', 'Fase 6');
+    const itens = notificacao?.itens ?? [];
+    return {
+        total: itens.length,
+        obrigatorias: itens.filter((i) => i.tipo === TIPO_DISCIPLINA.OBRIGATORIA).length,
+        optativas: itens.filter((i) => i.tipo === TIPO_DISCIPLINA.OPTATIVA).length,
+    };
+}
+
+/**
+ * A última notificação enviada ainda corresponde às matrículas ativas? (HU11)
+ * Se o aluno matriculou ou cancelou depois de confirmar, a cobrança está desatualizada
+ * e ele precisa confirmar de novo.
+ * @param {{ itens: Array<{ oferta_id: number }> }|null} notificacao - a mais recente
+ * @param {Array<{ status: string, oferta_id: number }>} matriculas
+ * @returns {boolean}
+ */
+export function estaDesatualizada(notificacao, matriculas) {
+    if (!notificacao) return false;
+    const enviadas = new Set(notificacao.itens.map((i) => i.oferta_id));
+    const ativas = matriculas.filter(estaAtiva).map((m) => m.oferta_id);
+    return ativas.length !== enviadas.size || ativas.some((id) => !enviadas.has(id));
 }
