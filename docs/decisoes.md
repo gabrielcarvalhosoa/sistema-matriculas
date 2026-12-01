@@ -16,6 +16,8 @@ Registro das decisões tomadas ao longo do projeto. Toda mudança feita durante 
 | D08 | Encerramento | O encerramento do período é uma função do banco (`encerrar_periodo()`) que roda numa única transação: ou tudo é aplicado, ou nada. |
 | D09 | Vagas para o aluno | O aluno não vê as matrículas dos colegas (RLS). As vagas restantes vêm da função `inscritos_por_oferta()`, que devolve só a contagem. |
 | D10 | Dados de exemplo | O `schema.sql` cria 2 cursos, 16 disciplinas e o semestre 2027/1 (matrículas de hoje a hoje + 30 dias). Professores e alunos não entram nos dados de exemplo: são criados pelo cadastro na tela, como no uso real. |
+| D11 | Guarda de páginas | Cada página interna começa oculta e só aparece depois que `auth/guarda.exigirPapel()` confirma login, aprovação e papel. Sem login → login; pendente ou recusado → aguardando; outro papel → página do próprio papel. |
+| D12 | Mensagens de erro | Os erros do Supabase Auth são traduzidos para português em `utils/erros.js`. As mensagens das regras de negócio já vêm em português dos triggers do banco. |
 
 ## Interpretação do enunciado
 
@@ -48,3 +50,4 @@ Registro das decisões tomadas ao longo do projeto. Toda mudança feita durante 
 | 30/11/2026 | 2 | v1 | Versão inicial dos modelos. | Todos |
 | 01/12/2026 | 3 | v2 | Termo "chave anon" passa a ser "chave publishable" (D06). | Modelo de dados, pacotes e componentes |
 | 01/12/2026 | 3 | v2 | Novos métodos e tabela método → código; notificação criada pelo banco (D07); sequência do encerramento (D08); função de vagas (D09); constraints, triggers e permissões documentados; setas de pacotes conferidas contra os imports. Detalhes em [modelos/v2](./modelos/v2/README.md). | Classes, ciclo de vida, dados, pacotes e componentes |
+| 01/12/2026 | 4 | v3 (pendente) | Nova dependência **auth → models**: a guarda usa `estaAprovado()` e `paginaInicial()` de `models/usuario.js`, em vez de repetir a regra. Novo módulo `controllers/pagina-protegida.js`, que prepara todas as páginas internas (guarda + navbar). | Pacotes; tabela método → código (Usuario.estaAprovado, paginaInicial) |

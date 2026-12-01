@@ -4,7 +4,16 @@
  * resposta. Não acessam o banco nem a tela.
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
-import { naoImplementado } from '../utils/erros.js';
+import { PAPEL, STATUS_CADASTRO } from './enums.js';
+
+const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TAMANHO_MINIMO_SENHA = 6;
+
+const PAGINA_POR_PAPEL = {
+    [PAPEL.ALUNO]: 'aluno.html',
+    [PAPEL.PROFESSOR]: 'professor.html',
+    [PAPEL.SECRETARIA]: 'secretaria-usuarios.html',
+};
 
 /**
  * Usuario.estaAprovado() — RN08.
@@ -12,7 +21,7 @@ import { naoImplementado } from '../utils/erros.js';
  * @returns {boolean}
  */
 export function estaAprovado(perfil) {
-    throw naoImplementado('usuario.estaAprovado', 'Fase 4');
+    return perfil?.status === STATUS_CADASTRO.APROVADO && Boolean(perfil?.papel);
 }
 
 /**
@@ -22,7 +31,8 @@ export function estaAprovado(perfil) {
  * @returns {string}
  */
 export function paginaInicial(perfil) {
-    throw naoImplementado('usuario.paginaInicial', 'Fase 4');
+    if (!estaAprovado(perfil)) return 'aguardando.html';
+    return PAGINA_POR_PAPEL[perfil.papel] ?? 'aguardando.html';
 }
 
 /**
@@ -32,5 +42,13 @@ export function paginaInicial(perfil) {
  * @returns {{ ok: boolean, motivo?: string }}
  */
 export function validarCadastro(dados) {
-    throw naoImplementado('usuario.validarCadastro', 'Fase 4');
+    const nome = (dados.nome ?? '').trim();
+    const email = (dados.email ?? '').trim();
+    if (nome.length < 3) return { ok: false, motivo: 'Informe seu nome completo.' };
+    if (!EMAIL_VALIDO.test(email)) return { ok: false, motivo: 'Informe um e-mail válido.' };
+    if ((dados.senha ?? '').length < TAMANHO_MINIMO_SENHA) {
+        return { ok: false, motivo: `A senha precisa ter pelo menos ${TAMANHO_MINIMO_SENHA} caracteres.` };
+    }
+    if (dados.senha !== dados.confirmacao) return { ok: false, motivo: 'As senhas não conferem.' };
+    return { ok: true };
 }

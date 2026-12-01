@@ -11,7 +11,13 @@ import { naoImplementado } from '../utils/erros.js';
  * Chamada prevista: supabase.from('perfis').select('*, curso:cursos(nome)').eq('id', id).single()
  */
 export async function obterPerfil(id) {
-    throw naoImplementado('perfis.obterPerfil', 'Fase 4');
+    const { data, error } = await supabase
+        .from('perfis')
+        .select('*, curso:cursos(nome)')
+        .eq('id', id)
+        .maybeSingle();
+    if (error) throw error;
+    return data;
 }
 
 /**

@@ -2,12 +2,10 @@
  * Controller da página secretaria-cursos.html — HU04 (Manter cursos).
  * Liga a tela aos models (regras) e aos services (dados).
  */
-import { exigirPapel } from '../auth/guarda.js';
-import { sair } from '../auth/sessao.js';
+import { prepararPagina } from './pagina-protegida.js';
 import { listar, criar, atualizar, excluir } from '../services/cursos.service.js';
 import { validarCurso } from '../models/curso.js';
 import { PAPEL } from '../models/enums.js';
-import { renderizarNavbar } from '../components/navbar.js';
 import { mostrarAlerta } from '../components/alerta.js';
 import { preencherTabela } from '../components/tabela.js';
 import { confirmar } from '../components/modal-confirmacao.js';
@@ -19,8 +17,7 @@ import { mensagemDeErro } from '../utils/erros.js';
 const estado = { perfil: null, cursos: [] };
 
 async function iniciar() {
-    renderizarNavbar(el('navbar'), { papel: PAPEL.SECRETARIA, paginaAtiva: 'cursos' });
-    // Fase 4: estado.perfil = await exigirPapel(PAPEL.SECRETARIA).
+    estado.perfil = await prepararPagina({ papel: PAPEL.SECRETARIA, paginaAtiva: 'cursos' });
     // Fase 5: listar cursos em #tabela-cursos; Editar preenche #form-curso.
     // Fase 5: submit valida com validarCurso() e chama criar() ou atualizar(); Excluir pede confirmação.
 }

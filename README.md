@@ -26,7 +26,7 @@
 
 ## 🚧 Status do Projeto
 
-![Versão](https://img.shields.io/badge/Versão-v0.3.0-1f3a5f?style=for-the-badge)
+![Versão](https://img.shields.io/badge/Versão-v0.4.0-1f3a5f?style=for-the-badge)
 ![Modelos UML](https://img.shields.io/badge/Modelos_UML-v2-1f3a5f?style=for-the-badge&logo=mermaid&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-1f3a5f?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1f3a5f?style=for-the-badge&logo=css&logoColor=white)
@@ -39,7 +39,7 @@
 |--------------------|----------|
 | Modelo de Análise (casos de uso + histórias de usuário) | ✅ Concluída (modelos v1) |
 | Projeto Estrutural (classes + estrutura do projeto com stubs) | ✅ Concluída (modelos v2, banco de dados e estrutura com stubs) |
-| Implementação do protótipo | ⏳ Pendente |
+| Implementação do protótipo | 🔄 Em andamento: autenticação e perfis concluídos (cadastro, login, logout, guarda de páginas) |
 | Correção dos diagramas | ⏳ Contínua, conforme feedback em aula |
 
 ---
@@ -319,8 +319,8 @@ cd sistema-matriculas
    - os triggers que garantem as regras de negócio (RN01–RN10);
    - as permissões (`GRANT`) e as políticas RLS de cada papel;
    - os dados de exemplo: 2 cursos, 16 disciplinas e o semestre 2027/1, em planejamento.
-4. **Crie sua conta** pela tela *Solicitar cadastro* do sistema (veja [Como Executar a Aplicação](#-como-executar-a-aplicação)) ou pelo painel, em *Authentication → Users → Add user → Create new user*. O perfil é criado automaticamente, como pendente.
-5. **Torne essa conta a primeira secretaria:** numa nova query do SQL Editor, rode o comando abaixo com o seu e-mail:
+4. **Crie sua conta** pela tela *Solicitar cadastro* do sistema (veja [Como Executar a Aplicação](#-como-executar-a-aplicação)). O perfil é criado automaticamente, como pendente, e você cai na tela "Cadastro em análise".
+5. **Torne essa conta a primeira secretaria:** numa nova query do SQL Editor, rode o comando abaixo com o seu e-mail. Depois, na tela "Cadastro em análise", clique em **Verificar de novo**:
 
 ```sql
 update public.perfis
@@ -366,7 +366,7 @@ A pasta `assets/js/` espelha o [diagrama de pacotes](./docs/modelos/v2/06-pacote
 ├── CONTRIBUTING.md                    # 🤝 Guia de contribuição e regra de versionamento dos modelos.
 ├── LICENSE                            # ⚖️ Licença MIT.
 ├── README.md                          # 📘 Documentação principal do projeto.
-├── package.json                       # 📦 Metadados e script "npm start" (npx serve).
+├── package.json                       # 📦 Metadados e scripts "npm start" (npx serve) e "npm test".
 ├── serve.json                         # ⚙️ Servidor local sem clean URLs (mantém ?id= nas URLs).
 │
 ├── index.html                         # 🔐 Login (HU02).
@@ -391,8 +391,10 @@ A pasta `assets/js/` espelha o [diagrama de pacotes](./docs/modelos/v2/06-pacote
 │       │                              #    ofertas, matriculas e cobrancas.
 │       ├── /models                    # 🧬 Regras das classes do diagrama (funções puras) e enums.js.
 │       ├── /components                # 🧱 navbar, alerta, tabela e modal de confirmação.
-│       ├── /controllers               # 🎮 Um por página.
+│       ├── /controllers               # 🎮 Um por página, mais pagina-protegida.js (guarda + navbar).
 │       └── /utils                     # 🛠️ dom, datas, formatar e erros.
+│
+├── /tests/models                     # 🧪 Testes unitários das regras (node --test).
 │
 ├── /supabase
 │   ├── schema.sql                     # 💾 Tabelas, triggers, funções, permissões, RLS e dados de exemplo.
@@ -441,12 +443,21 @@ O arquivo [`supabase/testes/testar_schema.py`](./supabase/testes/testar_schema.p
 
 Resultado na última execução: **64/64**. O teste é opcional e exige PostgreSQL instalado. Ele não é necessário para usar o sistema.
 
-### Front-end
+### Regras do front-end (testes unitários)
 
-🚧 *A definir na etapa de implementação.* O plano é:
+As funções de `assets/js/models/` são puras: não acessam o banco nem a tela. Por isso são testadas com o executor nativo do Node, **sem instalar nenhuma dependência**:
 
-- **Testes das regras de negócio:** as funções de `assets/js/models/` são puras, então podem ser testadas com o executor nativo do Node (`node --test`), sem instalar nada.
-- **Teste ponta a ponta manual:** roteiro baseado nos critérios de aceitação das histórias de usuário (HU01 a HU14).
+```bash
+npm test
+```
+
+| Arquivo | O que testa | Testes |
+|---------|-------------|--------|
+| [`tests/models/usuario.test.js`](./tests/models/usuario.test.js) | Aprovação (RN08), página inicial por papel (HU02) e validação do cadastro (HU01) | 6 |
+
+### Teste ponta a ponta
+
+🚧 *Roteiro manual baseado nos critérios de aceitação das histórias de usuário (HU01 a HU14), ao final da implementação.*
 
 ---
 

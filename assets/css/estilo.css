@@ -87,3 +87,8 @@
     border-left: 4px solid var(--marinho);
 }
 .contador strong { font-size: 1.25rem; color: var(--marinho); }
+
+/* Páginas protegidas ficam ocultas até a guarda confirmar o papel (HU02). */
+body[data-protegida] main {
+    visibility: hidden;
+}

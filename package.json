@@ -1,11 +1,12 @@
 {
   "name": "sistema-matriculas",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Laboratório 03 de DIW (PUC Minas): sistema de matrículas com HTML, CSS, JavaScript, Bootstrap 5 e Supabase.",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "test": "node --test"
   },
   "author": "Gabriel Carvalho Soares",
   "license": "MIT"

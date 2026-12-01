@@ -4,42 +4,56 @@
  */
 import { supabase } from '../api/supabase.js';
 import { obterPerfil } from '../services/perfis.service.js';
-import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Usuario.solicitarCadastro() — HU01. O perfil "pendente" é criado pelo
  * trigger ao_criar_usuario do banco, a partir do nome enviado em options.data.
- * Chamada prevista: supabase.auth.signUp({ email, password, options: { data: { nome } } })
  * @param {{ nome: string, email: string, senha: string }} dados
+ * @returns {Promise<{ comSessao: boolean }>} comSessao = false se o projeto exigir confirmação de e-mail
  */
 export async function cadastrar(dados) {
-    throw naoImplementado('sessao.cadastrar', 'Fase 4');
+    const { data, error } = await supabase.auth.signUp({
+        email: dados.email.trim(),
+        password: dados.senha,
+        options: { data: { nome: dados.nome.trim() } },
+    });
+    if (error) throw error;
+    // Com "Confirm email" desligado no Supabase, o cadastro já devolve uma sessão.
+    return { comSessao: Boolean(data.session) };
 }
 
 /**
  * Usuario.entrar() — HU02.
- * Chamada prevista: supabase.auth.signInWithPassword({ email, password })
  * @param {string} email
  * @param {string} senha
  * @returns {Promise<object>} perfil do usuário
  */
 export async function entrar(email, senha) {
-    throw naoImplementado('sessao.entrar', 'Fase 4');
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha });
+    if (error) throw error;
+    const perfil = await obterPerfilAtual();
+    if (!perfil) throw new Error('Conta sem perfil. Procure a secretaria.');
+    return perfil;
 }
 
 /**
  * Usuario.sair() — HU02. Encerra a sessão e volta para o login.
- * Chamada prevista: supabase.auth.signOut()
  */
 export async function sair() {
-    throw naoImplementado('sessao.sair', 'Fase 4');
+    await supabase.auth.signOut();
+    window.location.replace('index.html');
 }
 
 /**
  * Perfil do usuário logado, ou null se não houver sessão.
- * Chamada prevista: supabase.auth.getUser() + perfis.service.obterPerfil()
  * @returns {Promise<object|null>}
  */
 export async function obterPerfilAtual() {
-    throw naoImplementado('sessao.obterPerfilAtual', 'Fase 4');
+    // getSession lê a sessão salva no navegador; quem garante o acesso aos dados
+    // é o banco, que confere o token em cada requisição (RLS).
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    const usuario = data.session?.user;
+    if (!usuario) return null;
+    return obterPerfil(usuario.id);
 }

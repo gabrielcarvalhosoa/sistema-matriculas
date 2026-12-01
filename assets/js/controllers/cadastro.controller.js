@@ -4,7 +4,7 @@
  */
 import { cadastrar } from '../auth/sessao.js';
 import { validarCadastro } from '../models/usuario.js';
-import { mostrarAlerta } from '../components/alerta.js';
+import { mostrarAlerta, limparAlerta } from '../components/alerta.js';
 import { el, lerFormulario } from '../utils/dom.js';
 import { mensagemDeErro } from '../utils/erros.js';
 
@@ -12,9 +12,46 @@ import { mensagemDeErro } from '../utils/erros.js';
 // variável usada antes de declarada dá ReferenceError).
 const estado = { enviando: false };
 
+const form = el('form-cadastro');
+const botao = form.querySelector('button[type="submit"]');
+
+function definirEnviando(enviando) {
+    estado.enviando = enviando;
+    botao.disabled = enviando;
+    botao.innerHTML = enviando
+        ? '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Criando conta...'
+        : 'Criar conta';
+}
+
+async function aoEnviar(evento) {
+    evento.preventDefault();
+    if (estado.enviando) return;
+    limparAlerta(el('alerta'));
+    const dados = lerFormulario(form);
+    const validacao = validarCadastro(dados);
+    if (!validacao.ok) {
+        mostrarAlerta(el('alerta'), validacao.motivo);
+        return;
+    }
+    definirEnviando(true);
+    try {
+        const { comSessao } = await cadastrar(dados);
+        if (comSessao) {
+            window.location.replace('aguardando.html');
+            return;
+        }
+        // Só acontece se "Confirm email" estiver ligado no Supabase.
+        form.reset();
+        mostrarAlerta(el('alerta'), 'Conta criada. Confirme pelo link enviado ao seu e-mail e depois entre.', 'success');
+        definirEnviando(false);
+    } catch (erro) {
+        mostrarAlerta(el('alerta'), mensagemDeErro(erro));
+        definirEnviando(false);
+    }
+}
+
 async function iniciar() {
-    // Fase 4: no submit de #form-cadastro, validarCadastro(dados); se ok, cadastrar(dados).
-    // Fase 4: sucesso → ir para aguardando.html; erro (ex.: e-mail já usado) → mostrarAlerta.
+    form.addEventListener('submit', aoEnviar);
 }
 
 iniciar();
