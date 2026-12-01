@@ -1,6 +1,6 @@
 {
   "name": "sistema-matriculas",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Laboratório 03 de DIW (PUC Minas): sistema de matrículas com HTML, CSS, JavaScript, Bootstrap 5 e Supabase.",
   "private": true,
   "type": "module",

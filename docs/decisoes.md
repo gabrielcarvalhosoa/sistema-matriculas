@@ -17,7 +17,10 @@ Registro das decisões tomadas ao longo do projeto. Toda mudança feita durante 
 | D09 | Vagas para o aluno | O aluno não vê as matrículas dos colegas (RLS). As vagas restantes vêm da função `inscritos_por_oferta()`, que devolve só a contagem. |
 | D10 | Dados de exemplo | O `schema.sql` cria 2 cursos, 16 disciplinas e o semestre 2027/1 (matrículas de hoje a hoje + 30 dias). Professores e alunos não entram nos dados de exemplo: são criados pelo cadastro na tela, como no uso real. |
 | D11 | Guarda de páginas | Cada página interna começa oculta e só aparece depois que `auth/guarda.exigirPapel()` confirma login, aprovação e papel. Sem login → login; pendente ou recusado → aguardando; outro papel → página do próprio papel. |
-| D12 | Mensagens de erro | Os erros do Supabase Auth são traduzidos para português em `utils/erros.js`. As mensagens das regras de negócio já vêm em português dos triggers do banco. |
+| D12 | Mensagens de erro | Os erros do Supabase Auth e do PostgreSQL (registro duplicado, exclusão bloqueada por vínculo, falta de permissão) são traduzidos para português em `utils/erros.js`, pelo código e pelo nome da restrição. As mensagens das regras de negócio já vêm em português dos triggers do banco. |
+| D13 | Correção de nomes | A secretaria pode corrigir o nome de qualquer usuário pela tela (pedido do Gabriel em 01/12/2026). Nas contas da secretaria, só o nome é editável: o papel dela não muda pela tela. |
+| D14 | Troca de papel com vínculos | O banco impede trocar o papel de um professor que leciona ofertas ou de um aluno que tem matrículas, para que ofertas e matrículas não apontem para o papel errado. |
+| D15 | Migrações | Mudanças no banco depois da instalação vão para `supabase/migracoes/NNN_nome.sql`, que alteram o banco sem apagar dados. O `schema.sql` também recebe a mudança, para instalações novas. |
 
 ## Interpretação do enunciado
 
@@ -51,3 +54,4 @@ Registro das decisões tomadas ao longo do projeto. Toda mudança feita durante 
 | 01/12/2026 | 3 | v2 | Termo "chave anon" passa a ser "chave publishable" (D06). | Modelo de dados, pacotes e componentes |
 | 01/12/2026 | 3 | v2 | Novos métodos e tabela método → código; notificação criada pelo banco (D07); sequência do encerramento (D08); função de vagas (D09); constraints, triggers e permissões documentados; setas de pacotes conferidas contra os imports. Detalhes em [modelos/v2](./modelos/v2/README.md). | Classes, ciclo de vida, dados, pacotes e componentes |
 | 01/12/2026 | 4 | v3 (pendente) | Nova dependência **auth → models**: a guarda usa `estaAprovado()` e `paginaInicial()` de `models/usuario.js`, em vez de repetir a regra. Novo módulo `controllers/pagina-protegida.js`, que prepara todas as páginas internas (guarda + navbar). | Pacotes; tabela método → código (Usuario.estaAprovado, paginaInicial) |
+| 01/12/2026 | 5 | v3 (pendente) | HU03 ganha o critério "A secretaria pode corrigir o nome de um usuário" (D13). Novos métodos `Secretaria.validarNome()` e serviço `perfis.service.renomear()`. Regra de integridade na troca de papel (D14), na migração 001. | Histórias (HU03), classes (Secretaria), tabela método → código, modelo de dados (trigger `validar_perfil`) |

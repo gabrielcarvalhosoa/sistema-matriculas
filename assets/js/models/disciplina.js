@@ -4,7 +4,7 @@
  * resposta. Não acessam o banco nem a tela.
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
-import { naoImplementado } from '../utils/erros.js';
+import { TIPO_DISCIPLINA } from './enums.js';
 
 /**
  * Valida os dados de uma disciplina (HU05): código, nome, tipo e curso.
@@ -13,5 +13,11 @@ import { naoImplementado } from '../utils/erros.js';
  * @returns {{ ok: boolean, motivo?: string }}
  */
 export function validarDisciplina(dados) {
-    throw naoImplementado('disciplina.validarDisciplina', 'Fase 5');
+    if (!(dados.codigo ?? '').trim()) return { ok: false, motivo: 'Informe o código da disciplina.' };
+    if (!(dados.nome ?? '').trim()) return { ok: false, motivo: 'Informe o nome da disciplina.' };
+    if (!Object.values(TIPO_DISCIPLINA).includes(dados.tipo)) {
+        return { ok: false, motivo: 'Escolha se a disciplina é obrigatória ou optativa.' };
+    }
+    if (!dados.curso_id) return { ok: false, motivo: 'Escolha o curso da disciplina.' };
+    return { ok: true };
 }

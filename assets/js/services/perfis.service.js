@@ -4,11 +4,9 @@
  * Cada função devolve os dados ou lança um Error com a mensagem do banco.
  */
 import { supabase } from '../api/supabase.js';
-import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Perfil de um usuário pelo id (usado pelo auth após o login).
- * Chamada prevista: supabase.from('perfis').select('*, curso:cursos(nome)').eq('id', id).single()
  */
 export async function obterPerfil(id) {
     const { data, error } = await supabase
@@ -22,48 +20,76 @@ export async function obterPerfil(id) {
 
 /**
  * Cadastros pendentes, do mais antigo para o mais recente (HU03).
- * Chamada prevista: from('perfis').select().eq('status', 'pendente').order('criado_em')
  */
 export async function listarPendentes() {
-    throw naoImplementado('perfis.listarPendentes', 'Fase 5');
+    const { data, error } = await supabase
+        .from('perfis').select('*').eq('status', 'pendente').order('criado_em');
+    if (error) throw error;
+    return data;
 }
 
 /**
  * Usuários filtrados por papel e status (HU03).
- * Chamada prevista: from('perfis').select('*, curso:cursos(nome)')
  */
 export async function listarUsuarios({ papel, status } = {}) {
-    throw naoImplementado('perfis.listarUsuarios', 'Fase 5');
+    let consulta = supabase.from('perfis').select('*, curso:cursos(nome)').order('nome');
+    if (papel) consulta = consulta.eq('papel', papel);
+    if (status) consulta = consulta.eq('status', status);
+    const { data, error } = await consulta;
+    if (error) throw error;
+    return data;
 }
 
 /**
  * Professores aprovados, para escolher na oferta (HU06).
- * Chamada prevista: from('perfis').select('id, nome').eq('papel', 'professor').eq('status', 'aprovado')
  */
 export async function listarProfessores() {
-    throw naoImplementado('perfis.listarProfessores', 'Fase 5');
+    const { data, error } = await supabase
+        .from('perfis').select('id, nome').eq('papel', 'professor').eq('status', 'aprovado').order('nome');
+    if (error) throw error;
+    return data;
 }
 
 /**
- * Secretaria.aprovarCadastro() — HU03.
- * Chamada prevista: from('perfis').update({ papel, status: 'aprovado', curso_id, ra }).eq('id', id)
+ * Secretaria.aprovarCadastro() — HU03. Grava nome, papel, curso e RA e aprova.
  */
-export async function aprovar(id, { papel, cursoId, ra }) {
-    throw naoImplementado('perfis.aprovar', 'Fase 5');
+export async function aprovar(id, { nome, papel, cursoId, ra }) {
+    return atualizar(id, { nome, papel, cursoId, ra, status: 'aprovado' });
 }
 
 /**
  * Secretaria.recusarCadastro() — HU03.
- * Chamada prevista: from('perfis').update({ status: 'recusado' }).eq('id', id)
  */
 export async function recusar(id) {
-    throw naoImplementado('perfis.recusar', 'Fase 5');
+    const { error } = await supabase.from('perfis').update({ status: 'recusado' }).eq('id', id);
+    if (error) throw error;
 }
 
 /**
- * Edita papel, curso ou RA de um usuário aprovado (HU03).
- * Chamada prevista: from('perfis').update(dados).eq('id', id)
+ * Edita nome, papel, curso ou RA de um usuário (HU03). Com status, também aprova.
+ * @param {string} id
+ * @param {{ nome: string, papel: string, cursoId?: number|string, ra?: string, status?: string }} dados
  */
 export async function atualizar(id, dados) {
-    throw naoImplementado('perfis.atualizar', 'Fase 5');
+    const alteracoes = {
+        nome: dados.nome.trim(),
+        papel: dados.papel,
+        // Curso e RA só existem para alunos; o banco também limpa nos outros papéis.
+        curso_id: dados.papel === 'aluno' ? Number(dados.cursoId) : null,
+        ra: dados.papel === 'aluno' ? dados.ra.trim() : null,
+    };
+    if (dados.status) alteracoes.status = dados.status;
+    const { error } = await supabase.from('perfis').update(alteracoes).eq('id', id);
+    if (error) throw error;
+}
+
+/**
+ * Corrige só o nome de um usuário (HU03), sem mexer no papel.
+ * Usada para contas da secretaria.
+ * @param {string} id
+ * @param {string} nome
+ */
+export async function renomear(id, nome) {
+    const { error } = await supabase.from('perfis').update({ nome: nome.trim() }).eq('id', id);
+    if (error) throw error;
 }

@@ -235,6 +235,15 @@ begin
         or new.ra is distinct from old.ra) then
         raise exception 'Apenas a secretaria pode alterar papel, status, curso ou RA.';
     end if;
+    -- Quem já leciona ou já se matriculou não pode trocar de papel (integridade).
+    if old.papel = 'professor' and new.papel is distinct from 'professor'
+       and exists (select 1 from public.ofertas where professor_id = old.id) then
+        raise exception 'Este professor leciona ofertas: troque o professor delas antes de mudar o papel.';
+    end if;
+    if old.papel = 'aluno' and new.papel is distinct from 'aluno'
+       and exists (select 1 from public.matriculas where aluno_id = old.id) then
+        raise exception 'Este aluno tem matrículas: não é possível mudar o papel dele.';
+    end if;
     -- Curso e RA só fazem sentido para alunos.
     if new.papel is distinct from 'aluno' then
         new.curso_id := null;

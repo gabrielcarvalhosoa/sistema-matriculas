@@ -5,6 +5,10 @@
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
 import { naoImplementado } from '../utils/erros.js';
+import { estaEntre } from '../utils/datas.js';
+import { STATUS_SEMESTRE } from './enums.js';
+
+const FORMATO_IDENTIFICADOR = /^\d{4}\/[12]$/;
 
 /**
  * Semestre.estaComMatriculasAbertas(hoje) — RN02, I03.
@@ -13,7 +17,8 @@ import { naoImplementado } from '../utils/erros.js';
  * @returns {boolean}
  */
 export function estaComMatriculasAbertas(semestre, hoje) {
-    throw naoImplementado('semestre.estaComMatriculasAbertas', 'Fase 5');
+    return semestre?.status === STATUS_SEMESTRE.MATRICULAS_ABERTAS
+        && estaEntre(hoje, semestre.inicio_matriculas, semestre.fim_matriculas);
 }
 
 /**
@@ -24,7 +29,11 @@ export function estaComMatriculasAbertas(semestre, hoje) {
  * @returns {{ ok: boolean, motivo?: string }}
  */
 export function podeAbrir(semestre, totalOfertas) {
-    throw naoImplementado('semestre.podeAbrir', 'Fase 5');
+    if (semestre?.status !== STATUS_SEMESTRE.PLANEJAMENTO) {
+        return { ok: false, motivo: 'Só é possível abrir um semestre em planejamento.' };
+    }
+    if (!totalOfertas) return { ok: false, motivo: 'Adicione pelo menos uma disciplina ao currículo antes de abrir.' };
+    return { ok: true };
 }
 
 /**
@@ -43,5 +52,14 @@ export function podeEncerrar(semestre) {
  * @returns {{ ok: boolean, motivo?: string }}
  */
 export function validarSemestre(dados) {
-    throw naoImplementado('semestre.validarSemestre', 'Fase 5');
+    if (!FORMATO_IDENTIFICADOR.test((dados.identificador ?? '').trim())) {
+        return { ok: false, motivo: 'Use o formato ano/semestre, por exemplo 2027/1.' };
+    }
+    if (!dados.inicio_matriculas || !dados.fim_matriculas) {
+        return { ok: false, motivo: 'Informe o início e o fim das matrículas.' };
+    }
+    if (dados.fim_matriculas < dados.inicio_matriculas) {
+        return { ok: false, motivo: 'O fim das matrículas não pode ser antes do início.' };
+    }
+    return { ok: true };
 }

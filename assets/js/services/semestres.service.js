@@ -8,10 +8,12 @@ import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Semestres, do mais recente para o mais antigo.
- * Chamada prevista: from('semestres').select().order('identificador', { ascending: false })
  */
 export async function listar() {
-    throw naoImplementado('semestres.listar', 'Fase 5');
+    const { data, error } = await supabase
+        .from('semestres').select('*').order('identificador', { ascending: false });
+    if (error) throw error;
+    return data;
 }
 
 /**
@@ -24,34 +26,44 @@ export async function obterComMatriculasAbertas() {
 
 /**
  * Cria um semestre em planejamento (HU06).
- * Chamada prevista: from('semestres').insert(...)
  */
 export async function criar({ identificador, inicioMatriculas, fimMatriculas }) {
-    throw naoImplementado('semestres.criar', 'Fase 5');
+    const { data, error } = await supabase
+        .from('semestres')
+        .insert({ identificador: identificador.trim(), inicio_matriculas: inicioMatriculas, fim_matriculas: fimMatriculas })
+        .select().single();
+    if (error) throw error;
+    return data;
 }
 
 /**
- * Edita identificador e datas de um semestre em planejamento.
- * Chamada prevista: from('semestres').update(dados).eq('id', id)
+ * Edita identificador e datas de um semestre (o banco recusa se estiver encerrado).
+ * @param {number|string} id
+ * @param {{ identificador: string, inicioMatriculas: string, fimMatriculas: string }} dados
  */
 export async function atualizar(id, dados) {
-    throw naoImplementado('semestres.atualizar', 'Fase 5');
+    const { error } = await supabase
+        .from('semestres')
+        .update({ identificador: dados.identificador.trim(), inicio_matriculas: dados.inicioMatriculas, fim_matriculas: dados.fimMatriculas })
+        .eq('id', Number(id));
+    if (error) throw error;
 }
 
 /**
  * Exclui um semestre em planejamento.
- * Chamada prevista: from('semestres').delete().eq('id', id)
  */
 export async function excluir(id) {
-    throw naoImplementado('semestres.excluir', 'Fase 5');
+    const { error } = await supabase.from('semestres').delete().eq('id', Number(id));
+    if (error) throw error;
 }
 
 /**
  * Semestre.abrir() — HU07. O banco confere se há ofertas.
- * Chamada prevista: from('semestres').update({ status: 'matriculas_abertas' }).eq('id', id)
  */
 export async function abrirPeriodo(id) {
-    throw naoImplementado('semestres.abrirPeriodo', 'Fase 5');
+    const { error } = await supabase
+        .from('semestres').update({ status: 'matriculas_abertas' }).eq('id', Number(id));
+    if (error) throw error;
 }
 
 /**

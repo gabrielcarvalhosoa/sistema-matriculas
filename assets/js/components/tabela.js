@@ -1,7 +1,7 @@
 /**
  * Pacote components: preenchimento de tabelas.
  */
-import { naoImplementado } from '../utils/erros.js';
+import { escapar } from '../utils/dom.js';
 
 /**
  * Preenche o <tbody> com uma linha por item, ou com a mensagem de lista vazia.
@@ -11,5 +11,10 @@ import { naoImplementado } from '../utils/erros.js';
  * @param {string} mensagemVazia
  */
 export function preencherTabela(tbody, itens, linha, mensagemVazia) {
-    throw naoImplementado('tabela.preencherTabela', 'Fase 5');
+    if (!itens.length) {
+        const colunas = tbody.closest('table')?.querySelectorAll('thead th').length || 1;
+        tbody.innerHTML = `<tr><td colspan="${colunas}" class="text-center text-muted py-4">${escapar(mensagemVazia)}</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = itens.map(linha).join('');
 }

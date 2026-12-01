@@ -158,6 +158,13 @@ espera_ok('outro professor não vê esses alunos', "select count(*) from perfis 
 espera_ok('aluno vê nomes dos professores', "select count(*) from perfis where papel='professor'", como=A[0], igual=2)
 espera_ok('aluno não vê outros alunos', "select count(*) from perfis where papel='aluno'", como=A[0], igual=1)
 
+print('\n8b. Troca de papel com vínculos (migração 001)')
+espera_erro('professor que leciona não vira aluno', f"update perfis set papel='aluno', curso_id=1, ra='ZZ1' where id='{P1}'", como=S, contem='leciona ofertas')
+espera_erro('aluno com matrículas não vira professor', f"update perfis set papel='professor' where id='{A[0]}'", como=S, contem='tem matrículas')
+P3 = criar_usuario('Prof. Carla', 'carla@teste.com')
+sql(f"update perfis set papel='professor', status='aprovado' where id='{P3}'", como=S)
+espera_ok('professor sem ofertas pode mudar de papel', f"update perfis set papel='aluno', curso_id=1, ra='ZZ2' where id='{P3}' returning papel", como=S, igual='aluno')
+
 print('\n9. Encerramento (HU08, RN04)')
 espera_erro('aluno não encerra o período', 'select * from encerrar_periodo(1)', como=A[0], contem='Apenas a secretaria')
 espera_ok('secretaria encerra: oferta 1 (3 alunos) fica ativa',
@@ -175,7 +182,7 @@ print('\n10. Reinstalação com contas existentes')
 ok3, err3 = rodar_schema()
 total += 1; falhas += not ok3
 print(('  ✅ ' if ok3 else '  ❌ ') + 'schema.sql roda de novo com usuários cadastrados' + ('' if ok3 else f'  → {err3}'))
-espera_ok('perfis recriados como pendentes', "select count(*) from perfis where status='pendente'", igual=len(extras) + 9)
+espera_ok('perfis recriados como pendentes', "select count(*) from perfis where status='pendente'", igual=len(extras) + 10)
 
 print(f'\nResultado: {total - falhas}/{total} testes passaram')
 sys.exit(1 if falhas else 0)

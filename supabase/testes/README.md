@@ -5,7 +5,7 @@ Testes **opcionais** do [`schema.sql`](../schema.sql). Eles não são necessári
 | Arquivo | Conteúdo |
 |---------|----------|
 | `simulacao-supabase.sql` | Cria num PostgreSQL comum o que o Supabase já tem: papéis `anon` e `authenticated`, tabela `auth.users` e função `auth.uid()`. |
-| `testar_schema.py` | Instala o `schema.sql` duas vezes e roda 64 verificações, simulando cada papel (visitante, pendente, aluno, professor, secretaria) em requisições separadas. |
+| `testar_schema.py` | Instala o `schema.sql` duas vezes e roda 67 verificações, simulando cada papel (visitante, pendente, aluno, professor, secretaria) em requisições separadas. |
 
 ## Como rodar (Linux ou WSL, com PostgreSQL 15+ e Python 3)
 

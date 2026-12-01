@@ -26,7 +26,7 @@
 
 ## 🚧 Status do Projeto
 
-![Versão](https://img.shields.io/badge/Versão-v0.4.0-1f3a5f?style=for-the-badge)
+![Versão](https://img.shields.io/badge/Versão-v0.5.0-1f3a5f?style=for-the-badge)
 ![Modelos UML](https://img.shields.io/badge/Modelos_UML-v2-1f3a5f?style=for-the-badge&logo=mermaid&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-1f3a5f?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1f3a5f?style=for-the-badge&logo=css&logoColor=white)
@@ -39,7 +39,7 @@
 |--------------------|----------|
 | Modelo de Análise (casos de uso + histórias de usuário) | ✅ Concluída (modelos v1) |
 | Projeto Estrutural (classes + estrutura do projeto com stubs) | ✅ Concluída (modelos v2, banco de dados e estrutura com stubs) |
-| Implementação do protótipo | 🔄 Em andamento: autenticação e perfis concluídos (cadastro, login, logout, guarda de páginas) |
+| Implementação do protótipo | 🔄 Em andamento: autenticação e painel da secretaria concluídos (usuários, cursos, disciplinas, currículo e abertura do período) |
 | Correção dos diagramas | ⏳ Contínua, conforme feedback em aula |
 
 ---
@@ -94,7 +94,7 @@ O que torna o projeto interessante é o **alinhamento entre modelo e código**: 
 ## ✨ Funcionalidades Principais
 
 - 🔐 **Autenticação com Supabase Auth:** cadastro, login e logout. Novas contas ficam pendentes até a secretaria aprovar e definir o papel.
-- 🗂️ **Gerenciamento de CRUD:** cursos (nome e créditos), disciplinas (obrigatórias ou optativas) e usuários (alunos e professores).
+- 🗂️ **Gerenciamento de CRUD:** cursos (nome e créditos), disciplinas (obrigatórias ou optativas) e usuários (aprovação, papel, curso, RA e correção de nome).
 - 📅 **Currículo e período de matrículas:** criação do semestre, escolha das disciplinas oferecidas e dos professores, abertura e encerramento do período.
 - 📝 **Matrícula do aluno:** até 4 obrigatórias e 2 optativas, com controle de vagas (máximo de 60) e cancelamento dentro do período.
 - ✅ **Encerramento automático:** disciplinas com 3 ou mais inscritos são ativadas; as demais são canceladas.
@@ -328,6 +328,13 @@ update public.perfis
  where email = 'seu-email@exemplo.com';
 ```
 
+> [!IMPORTANT]
+> **Já instalou o banco antes?** Não rode o `schema.sql` de novo: rode, em ordem, os arquivos de [`supabase/migracoes/`](./supabase/migracoes/) que você ainda não aplicou. Eles alteram o banco **sem apagar dados**.
+>
+> | Migração | O que faz |
+> |----------|-----------|
+> | `001_papel_com_vinculos.sql` | Impede trocar o papel de professor que leciona ou de aluno com matrículas |
+
 > [!WARNING]
 > Rodar o `schema.sql` de novo **apaga todos os dados do sistema** (cursos, matrículas etc.) e recria os dados de exemplo. As contas de login continuam, mas voltam a ficar pendentes, então repita o passo 5.
 
@@ -398,6 +405,7 @@ A pasta `assets/js/` espelha o [diagrama de pacotes](./docs/modelos/v2/06-pacote
 │
 ├── /supabase
 │   ├── schema.sql                     # 💾 Tabelas, triggers, funções, permissões, RLS e dados de exemplo.
+│   ├── /migracoes                     # 🔁 Alterações no banco já instalado, sem apagar dados.
 │   └── /testes                        # 🧪 Testes do schema num PostgreSQL local (opcional).
 │
 └── /docs
@@ -431,7 +439,7 @@ A pasta `assets/js/` espelha o [diagrama de pacotes](./docs/modelos/v2/06-pacote
 
 ### Banco de dados (regras de negócio e permissões)
 
-O arquivo [`supabase/testes/testar_schema.py`](./supabase/testes/testar_schema.py) roda o `schema.sql` num PostgreSQL local que imita o Supabase (papéis `anon` e `authenticated`, tabela `auth.users` e função `auth.uid()`, definidos em `simulacao-supabase.sql`). Depois simula cada papel fazendo cada ação. São **64 verificações**, entre elas:
+O arquivo [`supabase/testes/testar_schema.py`](./supabase/testes/testar_schema.py) roda o `schema.sql` num PostgreSQL local que imita o Supabase (papéis `anon` e `authenticated`, tabela `auth.users` e função `auth.uid()`, definidos em `simulacao-supabase.sql`). Depois simula cada papel fazendo cada ação. São **67 verificações**, entre elas:
 
 - cadastro cria perfil pendente; ninguém se autopromove; visitante não lê nada;
 - currículo só muda em planejamento; semestre sem ofertas não abre;
@@ -439,9 +447,10 @@ O arquivo [`supabase/testes/testar_schema.py`](./supabase/testes/testar_schema.p
 - 60 vagas: a oferta fica lotada no 60º aluno e volta a aberta com um cancelamento;
 - aluno não vê matrículas de colegas, mas vê as vagas; professor só vê os próprios alunos;
 - notificação de cobrança só pela função do banco;
+- professor que leciona e aluno com matrículas não trocam de papel;
 - encerramento: 3 ou mais inscritos ativam a oferta, menos de 3 cancelam; nada muda depois.
 
-Resultado na última execução: **64/64**. O teste é opcional e exige PostgreSQL instalado. Ele não é necessário para usar o sistema.
+Resultado na última execução: **67/67**. O teste é opcional e exige PostgreSQL instalado. Ele não é necessário para usar o sistema.
 
 ### Regras do front-end (testes unitários)
 
@@ -454,6 +463,7 @@ npm test
 | Arquivo | O que testa | Testes |
 |---------|-------------|--------|
 | [`tests/models/usuario.test.js`](./tests/models/usuario.test.js) | Aprovação (RN08), página inicial por papel (HU02) e validação do cadastro (HU01) | 6 |
+| [`tests/models/secretaria.test.js`](./tests/models/secretaria.test.js) | Aprovação com nome, curso e RA (HU03), cursos (HU04), disciplinas (HU05), semestre e abertura do período (HU06, HU07, RN02) | 9 |
 
 ### Teste ponta a ponta
 

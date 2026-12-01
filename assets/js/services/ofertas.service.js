@@ -8,10 +8,14 @@ import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Currículo do semestre, com disciplina e professor (HU06, HU09).
- * Chamada prevista: from('ofertas').select('*, disciplina:disciplinas(*), professor:perfis(nome)').eq('semestre_id', semestreId)
  */
 export async function listarPorSemestre(semestreId) {
-    throw naoImplementado('ofertas.listarPorSemestre', 'Fase 5');
+    const { data, error } = await supabase
+        .from('ofertas')
+        .select('*, disciplina:disciplinas(*, curso:cursos(nome)), professor:perfis(nome)')
+        .eq('semestre_id', Number(semestreId));
+    if (error) throw error;
+    return data.sort((a, b) => a.disciplina.codigo.localeCompare(b.disciplina.codigo));
 }
 
 /**
@@ -24,24 +28,29 @@ export async function listarDoProfessor(professorId) {
 
 /**
  * Oferta.totalInscritos() — mapa ofertaId → inscritos (HU08, HU09).
- * Chamada prevista: supabase.rpc('inscritos_por_oferta', { p_semestre_id: semestreId })
  */
 export async function contarInscritos(semestreId) {
-    throw naoImplementado('ofertas.contarInscritos', 'Fase 6');
+    const { data, error } = await supabase.rpc('inscritos_por_oferta', { p_semestre_id: Number(semestreId) });
+    if (error) throw error;
+    return new Map(data.map((linha) => [linha.oferta_id, linha.inscritos]));
 }
 
 /**
  * Adiciona uma disciplina ao currículo (HU06).
- * Chamada prevista: from('ofertas').insert(...)
  */
 export async function criar({ semestreId, disciplinaId, professorId }) {
-    throw naoImplementado('ofertas.criar', 'Fase 5');
+    const { error } = await supabase.from('ofertas').insert({
+        semestre_id: Number(semestreId),
+        disciplina_id: Number(disciplinaId),
+        professor_id: professorId,
+    });
+    if (error) throw error;
 }
 
 /**
  * Remove uma disciplina do currículo em planejamento (HU06).
- * Chamada prevista: from('ofertas').delete().eq('id', id)
  */
 export async function excluir(id) {
-    throw naoImplementado('ofertas.excluir', 'Fase 5');
+    const { error } = await supabase.from('ofertas').delete().eq('id', Number(id));
+    if (error) throw error;
 }

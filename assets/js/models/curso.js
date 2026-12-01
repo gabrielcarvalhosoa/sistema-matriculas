@@ -4,7 +4,6 @@
  * resposta. Não acessam o banco nem a tela.
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
-import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Valida os dados de um curso (HU04): nome preenchido e créditos inteiro positivo.
@@ -12,5 +11,10 @@ import { naoImplementado } from '../utils/erros.js';
  * @returns {{ ok: boolean, motivo?: string }}
  */
 export function validarCurso(dados) {
-    throw naoImplementado('curso.validarCurso', 'Fase 5');
+    if (!(dados.nome ?? '').trim()) return { ok: false, motivo: 'Informe o nome do curso.' };
+    const creditos = Number(dados.creditos);
+    if (!Number.isInteger(creditos) || creditos <= 0) {
+        return { ok: false, motivo: 'Os créditos devem ser um número inteiro maior que zero.' };
+    }
+    return { ok: true };
 }

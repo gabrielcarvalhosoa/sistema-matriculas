@@ -4,36 +4,46 @@
  * Cada função devolve os dados ou lança um Error com a mensagem do banco.
  */
 import { supabase } from '../api/supabase.js';
-import { naoImplementado } from '../utils/erros.js';
 
 /**
  * Disciplinas com filtros opcionais por curso e tipo.
- * Chamada prevista: from('disciplinas').select('*, curso:cursos(nome)')
  */
 export async function listar({ cursoId, tipo } = {}) {
-    throw naoImplementado('disciplinas.listar', 'Fase 5');
+    let consulta = supabase.from('disciplinas').select('*, curso:cursos(nome)').order('codigo');
+    if (cursoId) consulta = consulta.eq('curso_id', Number(cursoId));
+    if (tipo) consulta = consulta.eq('tipo', tipo);
+    const { data, error } = await consulta;
+    if (error) throw error;
+    return data;
 }
 
 /**
  * Cadastra uma disciplina.
- * Chamada prevista: from('disciplinas').insert(...)
  */
 export async function criar({ codigo, nome, tipo, cursoId }) {
-    throw naoImplementado('disciplinas.criar', 'Fase 5');
+    const { data, error } = await supabase
+        .from('disciplinas')
+        .insert({ codigo: codigo.trim().toUpperCase(), nome: nome.trim(), tipo, curso_id: Number(cursoId) })
+        .select().single();
+    if (error) throw error;
+    return data;
 }
 
 /**
  * Edita uma disciplina.
- * Chamada prevista: from('disciplinas').update(dados).eq('id', id)
  */
 export async function atualizar(id, dados) {
-    throw naoImplementado('disciplinas.atualizar', 'Fase 5');
+    const { error } = await supabase
+        .from('disciplinas')
+        .update({ codigo: dados.codigo.trim().toUpperCase(), nome: dados.nome.trim(), tipo: dados.tipo, curso_id: Number(dados.cursoId) })
+        .eq('id', Number(id));
+    if (error) throw error;
 }
 
 /**
  * Exclui uma disciplina sem ofertas (o banco recusa se houver).
- * Chamada prevista: from('disciplinas').delete().eq('id', id)
  */
 export async function excluir(id) {
-    throw naoImplementado('disciplinas.excluir', 'Fase 5');
+    const { error } = await supabase.from('disciplinas').delete().eq('id', Number(id));
+    if (error) throw error;
 }
