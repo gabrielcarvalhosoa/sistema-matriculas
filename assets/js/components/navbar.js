@@ -39,7 +39,7 @@ export function renderizarNavbar(container, { papel, nome = '', paginaAtiva, aoS
         <nav class="navbar navbar-expand-lg navbar-dark bg-marinho shadow-sm">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                    <img src="assets/img/logo.svg" alt="" width="32" height="32">
+                    <img src="../assets/img/logo.svg" alt="" width="32" height="32">
                     <span>Sistema de Matrículas</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"

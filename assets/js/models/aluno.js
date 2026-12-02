@@ -26,7 +26,7 @@ export function contarPorTipo(matriculas) {
 
 /**
  * Regra de Aluno.matricular(oferta) — HU09: RN01, RN02, RN03, RN05, RN06.
- * A gravação é feita por matriculas.service.matricular(); esta função só
+ * A gravação é feita por matriculas-service.matricular(); esta função só
  * decide se o botão fica habilitado e qual mensagem mostrar.
  * @param {object} p
  * @param {{ curso_id: number }} p.aluno

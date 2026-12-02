@@ -12,7 +12,7 @@ const PAPEIS_APROVAVEIS = [PAPEL.ALUNO, PAPEL.PROFESSOR];
  * Regra de Secretaria.aprovarCadastro(usuario, papel, cursoId, ra) — HU03:
  * nome com pelo menos 3 letras; papel aluno ou professor; para aluno, curso e RA.
  * Vale também para a edição de um usuário já aprovado (inclusive a correção do nome).
- * A gravação é feita por perfis.service.aprovar() ou atualizar().
+ * A gravação é feita por perfis-service.aprovar() ou atualizar().
  * @param {{ nome: string, papel: string, cursoId?: number|string, ra?: string }} dados
  * @returns {{ ok: boolean, motivo?: string }}
  */

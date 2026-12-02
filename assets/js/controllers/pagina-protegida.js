@@ -2,8 +2,7 @@
  * Pacote controllers: preparação comum das páginas internas (HU02, RN08).
  * Confere o papel, desenha a navbar com o nome do usuário e só então mostra a página.
  */
-import { exigirPapel } from '../auth/guarda.js';
-import { sair } from '../auth/sessao.js';
+import { exigirPapel, sair } from '../auth/auth.js';
 import { renderizarNavbar } from '../components/navbar.js';
 import { el } from '../utils/dom.js';
 
