@@ -4,8 +4,7 @@
  * resposta. Não acessam o banco nem a tela.
  * Resultado das validações: { ok: boolean, motivo?: string }.
  */
-import { TIPO_DISCIPLINA } from './enums.js';
-import { estaAtiva } from './matricula.js';
+import { STATUS_MATRICULA, TIPO_DISCIPLINA } from './enums.js';
 
 /**
  * Resumo de uma notificação para a tela de cobranças (HU14).
@@ -23,9 +22,10 @@ export function resumir(notificacao) {
 }
 
 /**
- * A última notificação enviada ainda corresponde às matrículas ativas? (HU11)
- * Se o aluno matriculou ou cancelou depois de confirmar, a cobrança está desatualizada
- * e ele precisa confirmar de novo.
+ * A última notificação enviada ainda corresponde às matrículas do aluno? (HU11)
+ * Compara com as matrículas não canceladas: durante o período são as ativas; depois do
+ * encerramento, as efetivadas e as não efetivadas (o que estava ativo no fechamento).
+ * Se o aluno matriculou ou cancelou depois de confirmar, a cobrança está desatualizada.
  * @param {{ itens: Array<{ oferta_id: number }> }|null} notificacao - a mais recente
  * @param {Array<{ status: string, oferta_id: number }>} matriculas
  * @returns {boolean}
@@ -33,6 +33,6 @@ export function resumir(notificacao) {
 export function estaDesatualizada(notificacao, matriculas) {
     if (!notificacao) return false;
     const enviadas = new Set(notificacao.itens.map((i) => i.oferta_id));
-    const ativas = matriculas.filter(estaAtiva).map((m) => m.oferta_id);
+    const ativas = matriculas.filter((m) => m.status !== STATUS_MATRICULA.CANCELADA).map((m) => m.oferta_id);
     return ativas.length !== enviadas.size || ativas.some((id) => !enviadas.has(id));
 }

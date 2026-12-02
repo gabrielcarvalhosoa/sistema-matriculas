@@ -7,14 +7,10 @@ O enunciado pede que o repositório guarde **todas as versões produzidas dos mo
 | Versão | Data | Etapa do enunciado | Resumo | Pasta |
 |--------|------|--------------------|--------|-------|
 | v1 | 30/11/2026 | Modelo de Análise | Versão inicial: casos de uso, histórias, classes, estados, dados, pacotes e componentes | [modelos/v1](./modelos/v1/README.md) |
-| **v2** ⭐ atual | 01/12/2026 | Projeto Estrutural | Métodos ligados ao código, sequência do encerramento, triggers e permissões do banco, chave publishable, pacotes conferidos contra os imports | [modelos/v2](./modelos/v2/README.md) |
+| v2 | 01/12/2026 | Projeto Estrutural | Métodos ligados ao código, sequência do encerramento, triggers e permissões do banco, chave publishable, pacotes conferidos contra os imports | [modelos/v2](./modelos/v2/README.md) |
+| **v3** ⭐ atual | 01/12/2026 | Implementação e correção dos diagramas | Mudanças das Fases 4 a 8, histórias cumpridas, sequência do acesso, pacotes idênticos ao grafo real de imports, tabela método → código conferida por script | [modelos/v3](./modelos/v3/README.md) |
 
-Versões previstas (podem surgir outras, por exemplo após feedback em aula):
-
-| Versão | Quando |
-|--------|--------|
-| v3 | Implementação do protótipo: o que mudou para o sistema funcionar |
-| v4 | Correção dos diagramas: ajustes pedidos no feedback em aula |
+Se o professor pedir ajustes depois da apresentação, eles entram numa **v4**, seguindo o mesmo processo.
 
 ## Como uma nova versão é criada
 
@@ -32,3 +28,5 @@ Assim, na apresentação final, dá para abrir as versões lado a lado e mostrar
 | Documento | Conteúdo |
 |-----------|----------|
 | [Decisões e regras de negócio](./decisoes.md) | Definições, interpretação do enunciado, regras RN01–RN10 e histórico de mudanças com a versão dos modelos afetada |
+| [Roteiro de testes](./roteiro-de-testes.md) | Teste ponta a ponta manual, um bloco por história de usuário |
+| [Roteiro da apresentação](./apresentacao.md) | Comparação modelo × código, evolução v1 → v3 e demonstração ao vivo |

@@ -26,8 +26,8 @@
 
 ## 🚧 Status do Projeto
 
-![Versão](https://img.shields.io/badge/Versão-v0.7.0-1f3a5f?style=for-the-badge)
-![Modelos UML](https://img.shields.io/badge/Modelos_UML-v2-1f3a5f?style=for-the-badge&logo=mermaid&logoColor=white)
+![Versão](https://img.shields.io/badge/Versão-v1.0.0-1f3a5f?style=for-the-badge)
+![Modelos UML](https://img.shields.io/badge/Modelos_UML-v3-1f3a5f?style=for-the-badge&logo=mermaid&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-1f3a5f?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1f3a5f?style=for-the-badge&logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-1f3a5f?style=for-the-badge&logo=javascript&logoColor=white)
@@ -39,8 +39,8 @@
 |--------------------|----------|
 | Modelo de Análise (casos de uso + histórias de usuário) | ✅ Concluída (modelos v1) |
 | Projeto Estrutural (classes + estrutura do projeto com stubs) | ✅ Concluída (modelos v2, banco de dados e estrutura com stubs) |
-| Implementação do protótipo | ✅ Todas as histórias (HU01–HU14) implementadas. Falta a revisão final (modelos v3, capturas de tela e roteiro da apresentação) |
-| Correção dos diagramas | ⏳ Contínua, conforme feedback em aula |
+| Implementação do protótipo | ✅ Todas as histórias (HU01–HU14) implementadas e testadas |
+| Correção dos diagramas | ✅ Modelos v3 conferidos contra o código (novas correções viram v4) |
 
 ---
 
@@ -77,6 +77,8 @@
   > 💻 **Descrição:** o projeto roda no computador com `npx serve`, conectado a um projeto gratuito do Supabase.
 * 📖 **Documentação:** [Modelos UML e decisões do projeto](./docs/README.md)
   > 📚 **Descrição:** todas as versões dos diagramas (casos de uso, classes, estados, sequência, dados, pacotes e componentes), as regras de negócio e o histórico de mudanças.
+* 🎤 **Apresentação:** [Roteiro da apresentação](./docs/apresentacao.md) e [roteiro de testes](./docs/roteiro-de-testes.md)
+  > 🎤 **Descrição:** comparação entre modelo e código, evolução das versões, demonstração ao vivo e teste de cada história de usuário.
 
 ---
 
@@ -106,95 +108,101 @@ O que torna o projeto interessante é o **alinhamento entre modelo e código**: 
 
 ## 📖 Histórias de Usuário
 
-Formato: **Como** [ator], **quero** [ação], **para** [benefício]. Os casos de uso correspondentes estão em [docs/modelos/v2/01-casos-de-uso.md](./docs/modelos/v2/01-casos-de-uso.md).
+Formato: **Como** [ator], **quero** [ação], **para** [benefício]. Todos os critérios foram implementados e conferidos (ver o [roteiro de testes](./docs/roteiro-de-testes.md)). Os casos de uso correspondentes estão em [docs/modelos/v3/01-casos-de-uso.md](./docs/modelos/v3/01-casos-de-uso.md).
 
 ### HU01 — Solicitar cadastro (UC01)
 **Como** visitante, **quero** criar uma conta com nome, e-mail e senha, **para** poder acessar o sistema depois de aprovado.
-- [ ] O formulário exige nome, e-mail válido e senha com pelo menos 6 caracteres.
-- [ ] A conta é criada no Supabase Auth com status **pendente**.
-- [ ] Um e-mail já cadastrado mostra mensagem de erro.
-- [ ] Após o cadastro, o usuário vê um aviso de que precisa aguardar a aprovação da secretaria.
+- [x] O formulário exige nome, e-mail válido e senha com pelo menos 6 caracteres.
+- [x] A conta é criada no Supabase Auth com status **pendente**.
+- [x] Um e-mail já cadastrado mostra mensagem de erro.
+- [x] Após o cadastro, o usuário vê um aviso de que precisa aguardar a aprovação da secretaria.
 
 ### HU02 — Fazer login (UC02)
 **Como** usuário, **quero** entrar com e-mail e senha, **para** acessar as funções do meu papel.
-- [ ] Credenciais inválidas mostram mensagem de erro, sem revelar qual campo está errado.
-- [ ] Usuário aprovado é levado à página inicial do seu papel (aluno, professor ou secretaria).
-- [ ] Usuário pendente ou recusado vê apenas a tela de aviso.
-- [ ] Páginas de um papel não abrem para usuários de outro papel nem sem login.
-- [ ] Há um botão **Sair** em todas as páginas internas.
+- [x] Credenciais inválidas mostram mensagem de erro, sem revelar qual campo está errado.
+- [x] Usuário aprovado é levado à página inicial do seu papel (aluno, professor ou secretaria).
+- [x] Usuário pendente ou recusado vê apenas a tela de aviso.
+- [x] Páginas de um papel não abrem para usuários de outro papel nem sem login.
+- [x] Há um botão **Sair** em todas as páginas internas.
 
 ### HU03 — Aprovar cadastros (UC03)
 **Como** secretaria, **quero** aprovar ou recusar cadastros pendentes e definir o papel de cada pessoa, **para** controlar quem acessa o sistema.
-- [ ] A lista mostra os cadastros pendentes com nome, e-mail e data.
-- [ ] Ao aprovar como **aluno**, é obrigatório escolher o curso e informar o número de matrícula (RA).
-- [ ] Ao aprovar como **professor**, basta confirmar o papel.
-- [ ] Recusar muda o status para **recusado**, e a pessoa não acessa o sistema.
-- [ ] É possível editar o papel e o curso de usuários já aprovados.
+- [x] A lista mostra os cadastros pendentes com nome, e-mail e data.
+- [x] Ao aprovar como **aluno**, é obrigatório escolher o curso e informar o número de matrícula (RA).
+- [x] Ao aprovar como **professor**, basta confirmar o papel.
+- [x] Recusar muda o status para **recusado**, e a pessoa não acessa o sistema.
+- [x] É possível editar o papel, o curso e o RA de usuários já aprovados.
+- [x] A secretaria pode corrigir o nome de qualquer usuário. Nas contas da secretaria, só o nome é editável.
+- [x] Um cadastro recusado pode ser aprovado depois.
+- [x] Não é possível trocar o papel de um professor que leciona ou de um aluno que tem matrículas.
 
 ### HU04 — Manter cursos (UC04)
 **Como** secretaria, **quero** cadastrar, editar e excluir cursos com nome e número de créditos, **para** organizar as disciplinas.
-- [ ] Nome e créditos (inteiro positivo) são obrigatórios.
-- [ ] Não é possível excluir um curso que tenha disciplinas ou alunos vinculados.
+- [x] Nome e créditos (inteiro positivo) são obrigatórios.
+- [x] Não é possível excluir um curso que tenha disciplinas ou alunos vinculados.
 
 ### HU05 — Manter disciplinas (UC05)
 **Como** secretaria, **quero** cadastrar, editar e excluir disciplinas de um curso, indicando se são obrigatórias ou optativas, **para** compor o currículo.
-- [ ] Código, nome, tipo e curso são obrigatórios. O código é único.
-- [ ] A lista pode ser filtrada por curso e por tipo.
-- [ ] Não é possível excluir uma disciplina que já tenha ofertas.
+- [x] Código, nome, tipo e curso são obrigatórios. O código é único.
+- [x] A lista pode ser filtrada por curso e por tipo.
+- [x] Não é possível excluir uma disciplina que já tenha ofertas.
 
 ### HU06 — Gerar o currículo do semestre (UC06)
 **Como** secretaria, **quero** criar um semestre e escolher quais disciplinas serão oferecidas e por qual professor, **para** que os alunos possam se matricular.
-- [ ] O semestre tem identificador (ex.: 2027/1), data de início e data de fim das matrículas. O fim não pode ser antes do início.
-- [ ] Cada oferta liga uma disciplina a um professor. A mesma disciplina não pode ser oferecida duas vezes no mesmo semestre.
-- [ ] Ofertas só podem ser adicionadas ou removidas enquanto o semestre está em **planejamento**.
+- [x] O semestre tem identificador (ex.: 2027/1), data de início e data de fim das matrículas. O fim não pode ser antes do início.
+- [x] Cada oferta liga uma disciplina a um professor. A mesma disciplina não pode ser oferecida duas vezes no mesmo semestre.
+- [x] Ofertas só podem ser adicionadas ou removidas enquanto o semestre está em **planejamento**.
 
 ### HU07 — Abrir o período de matrículas (UC07)
 **Como** secretaria, **quero** abrir o período de matrículas de um semestre, **para** liberar as inscrições.
-- [ ] Só é possível abrir um semestre em planejamento que tenha pelo menos uma oferta.
-- [ ] Não pode haver dois semestres com matrículas abertas ao mesmo tempo.
+- [x] Só é possível abrir um semestre em planejamento que tenha pelo menos uma oferta.
+- [x] Não pode haver dois semestres com matrículas abertas ao mesmo tempo.
 
 ### HU08 — Encerrar o período de matrículas (UC08)
 **Como** secretaria, **quero** encerrar o período de matrículas, **para** saber quais disciplinas vão ocorrer.
-- [ ] Antes de confirmar, o sistema mostra quantos inscritos cada oferta tem e qual será o resultado.
-- [ ] Ofertas com 3 ou mais inscritos ficam **ativas**. As demais ficam **canceladas**.
-- [ ] Matrículas em ofertas ativas ficam **efetivadas**. Em ofertas canceladas, ficam **não efetivadas**.
-- [ ] Depois de encerrado, o semestre não aceita matrículas nem cancelamentos.
+- [x] Antes de confirmar, o sistema mostra quantos inscritos cada oferta tem e qual será o resultado.
+- [x] Se o período ainda não terminou, a prévia avisa que o encerramento é antecipado.
+- [x] Ofertas com 3 ou mais inscritos ficam **ativas**. As demais ficam **canceladas**.
+- [x] Matrículas em ofertas ativas ficam **efetivadas**. Em ofertas canceladas, ficam **não efetivadas**.
+- [x] Depois de encerrado, o semestre não aceita matrículas nem cancelamentos.
 
 ### HU09 — Matricular-se em disciplinas (UC09)
 **Como** aluno, **quero** escolher disciplinas do meu curso no semestre aberto, **para** cursá-las no semestre seguinte.
-- [ ] A lista mostra apenas ofertas do semestre aberto e do meu curso, com tipo, professor e vagas restantes.
-- [ ] O sistema bloqueia a 5ª obrigatória e a 3ª optativa, com mensagem explicando o limite.
-- [ ] Ofertas lotadas (60 inscritos) aparecem desabilitadas.
-- [ ] Fora do período de matrículas, o botão de matrícula não aparece e o servidor também recusa.
-- [ ] Não é possível se matricular duas vezes na mesma oferta.
+- [x] A lista mostra apenas ofertas do semestre aberto e do meu curso, com tipo, professor e vagas restantes.
+- [x] O sistema bloqueia a 5ª obrigatória e a 3ª optativa, com mensagem explicando o limite.
+- [x] Ofertas lotadas (60 inscritos) aparecem desabilitadas.
+- [x] Fora do período de matrículas, o botão de matrícula não aparece e o servidor também recusa.
+- [x] Não é possível se matricular duas vezes na mesma oferta.
 
 ### HU10 — Cancelar matrícula (UC10)
 **Como** aluno, **quero** cancelar uma matrícula feita antes, **para** trocar de disciplina dentro do período.
-- [ ] O cancelamento pede confirmação.
-- [ ] Só é permitido durante o período de matrículas.
-- [ ] A vaga é liberada e, se a oferta estava lotada, volta a aceitar matrículas.
+- [x] O cancelamento pede confirmação.
+- [x] Só é permitido durante o período de matrículas.
+- [x] A vaga é liberada e, se a oferta estava lotada, volta a aceitar matrículas.
 
 ### HU11 — Confirmar inscrição no semestre (UC11)
 **Como** aluno, **quero** confirmar minha inscrição, **para** que o sistema de cobranças saiba quais disciplinas devo pagar.
-- [ ] O botão só fica ativo com pelo menos uma matrícula ativa e durante o período.
-- [ ] A confirmação grava uma notificação de cobrança com as disciplinas ativas e a data.
-- [ ] Se eu alterar as matrículas depois, posso confirmar de novo, e uma nova notificação é gerada.
-- [ ] Recebo uma mensagem de sucesso com o resumo enviado.
+- [x] O botão só fica ativo com pelo menos uma matrícula ativa e durante o período.
+- [x] A confirmação grava uma notificação de cobrança com as disciplinas ativas e a data.
+- [x] Se eu alterar as matrículas depois, a tela avisa que a confirmação ficou desatualizada; posso confirmar de novo, e uma nova notificação é gerada.
+- [x] Recebo uma mensagem de sucesso com o resumo enviado.
 
 ### HU12 — Consultar minhas matrículas (UC12)
 **Como** aluno, **quero** ver minhas matrículas por semestre, **para** acompanhar o status de cada turma.
-- [ ] A lista mostra disciplina, tipo, professor, status da matrícula e status da oferta.
-- [ ] Os contadores mostram quantas obrigatórias (de 4) e optativas (de 2) estão em uso.
+- [x] A lista mostra disciplina, tipo, professor, status da matrícula e status da oferta.
+- [x] Durante o período, os contadores mostram quantas obrigatórias (de 4) e optativas (de 2) estão em uso.
+- [x] Posso escolher o semestre e ver as matrículas de semestres já encerrados (efetivadas ou não efetivadas).
 
 ### HU13 — Consultar alunos matriculados (UC13)
 **Como** professor, **quero** ver a lista de alunos matriculados em cada disciplina que leciono, **para** me preparar para as turmas.
-- [ ] Aparecem apenas as ofertas em que sou o professor.
-- [ ] Para cada oferta, vejo o total de inscritos e a lista com nome, RA e e-mail dos alunos com matrícula ativa ou efetivada.
+- [x] Aparecem apenas as ofertas em que sou o professor.
+- [x] Para cada oferta, vejo o total de inscritos e a lista com nome, RA e e-mail dos alunos com matrícula ativa ou efetivada.
+- [x] Turmas com menos de 3 alunos avisam que serão canceladas no encerramento; turmas canceladas explicam o motivo.
 
 ### HU14 — Consultar notificações de cobrança (UC14)
 **Como** secretaria, **quero** ver as notificações enviadas ao sistema de cobranças, **para** conferir o que foi cobrado de cada aluno.
-- [ ] A lista mostra aluno, semestre, data e disciplinas de cada notificação, da mais recente para a mais antiga.
-- [ ] É possível filtrar por semestre.
+- [x] A lista mostra aluno, semestre, data e disciplinas de cada notificação, da mais recente para a mais antiga.
+- [x] É possível filtrar por semestre.
 
 ---
 
@@ -245,24 +253,26 @@ As seguintes ferramentas e bibliotecas são usadas na construção deste projeto
 
 **Decisões arquiteturais importantes:**
 - **Regras críticas também no banco.** A chave pública (`anon`) do Supabase fica visível no navegador, então qualquer usuário logado poderia chamar a API sem passar pela interface. O limite de 4 + 2, as 60 vagas, o período aberto e as permissões de cada papel são garantidos por triggers e políticas RLS. O JavaScript repete as regras para mostrar mensagens claras.
-- **Sem classes no código.** Cada classe do diagrama é um registro em uma tabela mais um módulo de regras. O mapeamento está no [diagrama de classes](./docs/modelos/v2/03-diagrama-de-classes.md#onde-cada-classe-fica-no-código).
+- **Sem classes no código.** Cada classe do diagrama é um registro em uma tabela mais um módulo de regras. O mapeamento está no [diagrama de classes](./docs/modelos/v3/03-diagrama-de-classes.md#onde-cada-classe-fica-no-código).
 - **Sem dependências circulares** entre pacotes.
 
 **Trade-offs:** sem etapa de build, o projeto é simples de rodar, mas depende de CDN e da conexão com o Supabase. O sistema de cobranças é simulado por uma tabela.
 
 ### Diagramas
 
-Diagramas da versão atual (**v2**) organizados lado a lado. Clique para ampliar.
+Diagramas da versão atual (**v3**), conferidos contra o código final, organizados lado a lado. Clique para ampliar.
 
 | Casos de Uso | Diagrama de Classes |
 | :---: | :---: |
-| <a href="./docs/modelos/v2/img/casos-de-uso.png"><img src="./docs/modelos/v2/img/casos-de-uso.png" alt="Diagrama de casos de uso" width="400px"></a> | <a href="./docs/modelos/v2/img/classes.png"><img src="./docs/modelos/v2/img/classes.png" alt="Diagrama de classes" width="400px"></a> |
+| <a href="./docs/modelos/v3/img/casos-de-uso.png"><img src="./docs/modelos/v3/img/casos-de-uso.png" alt="Diagrama de casos de uso" width="400px"></a> | <a href="./docs/modelos/v3/img/classes.png"><img src="./docs/modelos/v3/img/classes.png" alt="Diagrama de classes" width="400px"></a> |
 | **Modelo de Dados (Entidades)** | **Sequência da Matrícula** |
-| <a href="./docs/modelos/v2/img/modelo-de-dados.png"><img src="./docs/modelos/v2/img/modelo-de-dados.png" alt="Modelo de dados" width="400px"></a> | <a href="./docs/modelos/v2/img/sequencia-matricula.png"><img src="./docs/modelos/v2/img/sequencia-matricula.png" alt="Diagrama de sequência da matrícula" width="400px"></a> |
+| <a href="./docs/modelos/v3/img/modelo-de-dados.png"><img src="./docs/modelos/v3/img/modelo-de-dados.png" alt="Modelo de dados" width="400px"></a> | <a href="./docs/modelos/v3/img/sequencia-matricula.png"><img src="./docs/modelos/v3/img/sequencia-matricula.png" alt="Diagrama de sequência da matrícula" width="400px"></a> |
 | **Pacotes** | **Componentes** |
-| <a href="./docs/modelos/v2/img/pacotes.png"><img src="./docs/modelos/v2/img/pacotes.png" alt="Diagrama de pacotes" width="400px"></a> | <a href="./docs/modelos/v2/img/componentes.png"><img src="./docs/modelos/v2/img/componentes.png" alt="Diagrama de componentes" width="400px"></a> |
+| <a href="./docs/modelos/v3/img/pacotes.png"><img src="./docs/modelos/v3/img/pacotes.png" alt="Diagrama de pacotes" width="400px"></a> | <a href="./docs/modelos/v3/img/componentes.png"><img src="./docs/modelos/v3/img/componentes.png" alt="Diagrama de componentes" width="400px"></a> |
 | **Estados da Oferta** | **Estados da Matrícula** |
-| <a href="./docs/modelos/v2/img/estados-oferta.png"><img src="./docs/modelos/v2/img/estados-oferta.png" alt="Estados da oferta" width="400px"></a> | <a href="./docs/modelos/v2/img/estados-matricula.png"><img src="./docs/modelos/v2/img/estados-matricula.png" alt="Estados da matrícula" width="400px"></a> |
+| <a href="./docs/modelos/v3/img/estados-oferta.png"><img src="./docs/modelos/v3/img/estados-oferta.png" alt="Estados da oferta" width="400px"></a> | <a href="./docs/modelos/v3/img/estados-matricula.png"><img src="./docs/modelos/v3/img/estados-matricula.png" alt="Estados da matrícula" width="400px"></a> |
+| **Sequência do Encerramento** | **Sequência do Acesso (guarda de páginas)** |
+| <a href="./docs/modelos/v3/img/sequencia-encerramento.png"><img src="./docs/modelos/v3/img/sequencia-encerramento.png" alt="Diagrama de sequência do encerramento" width="400px"></a> | <a href="./docs/modelos/v3/img/sequencia-acesso.png"><img src="./docs/modelos/v3/img/sequencia-acesso.png" alt="Diagrama de sequência do acesso a página protegida" width="400px"></a> |
 
 ### Versões dos modelos UML
 
@@ -271,7 +281,8 @@ O repositório guarda **todas as versões** dos modelos, uma pasta por versão e
 | Versão | Etapa | Pasta |
 |--------|-------|-------|
 | v1 | Modelo de Análise | [docs/modelos/v1](./docs/modelos/v1/README.md) |
-| **v2** (atual) | Projeto Estrutural | [docs/modelos/v2](./docs/modelos/v2/README.md) |
+| v2 | Projeto Estrutural | [docs/modelos/v2](./docs/modelos/v2/README.md) |
+| **v3** (atual) | Implementação e correção dos diagramas | [docs/modelos/v3](./docs/modelos/v3/README.md) |
 
 ---
 
@@ -316,7 +327,7 @@ cd sistema-matriculas
 1. **Crie o projeto** em [supabase.com](https://supabase.com/), plano Free. Em *Data access*, deixe **Enable Data API** marcado e **Enable RLS on new tables automatically** marcado. A permissão das tabelas é dada pelo próprio `schema.sql`.
 2. **Desligue a confirmação de e-mail:** *Authentication → Sign In / Providers → Email → Confirm email* desligado → *Save*. No plano Free o Supabase envia poucos e-mails por hora, e as contas de teste ficariam esperando confirmação.
 3. **Crie as tabelas:** abra *SQL Editor → New query*, cole todo o conteúdo de [`supabase/schema.sql`](./supabase/schema.sql) e clique em **Run**. O arquivo cria:
-   - as 7 tabelas do [modelo de dados](./docs/modelos/v2/05-modelo-de-dados.md);
+   - as 7 tabelas do [modelo de dados](./docs/modelos/v3/05-modelo-de-dados.md);
    - os triggers que garantem as regras de negócio (RN01–RN10);
    - as permissões (`GRANT`) e as políticas RLS de cada papel;
    - os dados de exemplo: 2 cursos, 16 disciplinas e o semestre 2027/1, em planejamento.
@@ -366,7 +377,7 @@ Por ser um site estático sem build, uma publicação futura não exigiria mudan
 
 ## 📂 Estrutura de Pastas
 
-A pasta `assets/js/` espelha o [diagrama de pacotes](./docs/modelos/v2/06-pacotes-e-componentes.md).
+A pasta `assets/js/` espelha o [diagrama de pacotes](./docs/modelos/v3/06-pacotes-e-componentes.md).
 
 ```
 .
@@ -412,9 +423,13 @@ A pasta `assets/js/` espelha o [diagrama de pacotes](./docs/modelos/v2/06-pacote
 └── /docs
     ├── README.md                      # 📚 Índice e tabela de versões dos modelos.
     ├── decisoes.md                    # 🧭 Decisões, regras de negócio e histórico de mudanças.
+    ├── roteiro-de-testes.md           # ✅ Teste ponta a ponta manual, por história de usuário.
+    ├── apresentacao.md                # 🎤 Roteiro da apresentação (modelo × código e demonstração).
+    ├── /img/telas                     # 🖼️ Capturas de tela usadas no README.
     └── /modelos
         ├── /v1                        # 🗂️ Modelo de Análise.
-        └── /v2                        # 🗂️ Projeto Estrutural (atual).
+        ├── /v2                        # 🗂️ Projeto Estrutural.
+        └── /v3                        # 🗂️ Implementação e correção dos diagramas (atual).
 ```
 
 ---
@@ -423,16 +438,11 @@ A pasta `assets/js/` espelha o [diagrama de pacotes](./docs/modelos/v2/06-pacote
 
 ### 🌐 Aplicação Web
 
-🚧 *As capturas de tela serão adicionadas ao final da implementação.*
-
 | Tela | Captura de Tela |
 | :---: | :---: |
-| **Login** | **Matrícula do Aluno** |
-| 🚧 | 🚧 |
-| **Turmas do Professor** | **Currículo do Semestre (Secretaria)** |
-| 🚧 | 🚧 |
-| **Encerramento do Período** | **Notificações de Cobrança** |
-| 🚧 | 🚧 |
+| **Login** | <img src="./docs/img/telas/login.png" alt="Tela de login do Sistema de Matrículas" width="600px"> |
+
+O passo a passo da demonstração ao vivo, com as telas de cada papel, está no [roteiro da apresentação](./docs/apresentacao.md#4-demonstração-ao-vivo-6-min).
 
 ---
 
@@ -468,9 +478,10 @@ npm test
 | [`tests/models/encerramento.test.js`](./tests/models/encerramento.test.js) | Mínimo de 3 alunos (RN04), quando é possível encerrar e aviso de encerramento antecipado (HU08) | 3 |
 | [`tests/models/aluno.test.js`](./tests/models/aluno.test.js) | Limites 4 + 2 (RN01), período (RN02), vagas (RN03), curso (RN05), duplicada (RN06), cancelamento (HU10), confirmação (HU11, RN07), ciclo de vida da matrícula e resumo da cobrança | 12 |
 
-### Teste ponta a ponta
+### Testes ponta a ponta
 
-🚧 *Roteiro manual baseado nos critérios de aceitação das histórias de usuário (HU01 a HU14), ao final da implementação.*
+- **Roteiro manual:** [docs/roteiro-de-testes.md](./docs/roteiro-de-testes.md), com um bloco de passos e resultados esperados por história de usuário (HU01 a HU14).
+- **Durante o desenvolvimento:** cada fase foi testada num navegador automatizado (Puppeteer) contra um Supabase simulado, cobrindo login e guarda de páginas, painel da secretaria, matrícula do aluno, cobranças, encerramento e tela do professor. Depois, os fluxos principais foram conferidos no Supabase real. Esses scripts não fazem parte do repositório, porque dependem de ferramentas que o projeto não usa.
 
 ---
 
@@ -483,7 +494,7 @@ npm test
 * 📖 **Segurança:** [**Row Level Security** no Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security)
 * 📖 **Diagramas:** [Documentação do **Mermaid**](https://mermaid.js.org/intro/)
 * 📖 **Guia de Estilo:** [**Conventional Commits** (Padrão de Mensagens)](https://www.conventionalcommits.org/en/v1.0.0/)
-* 📖 **Documentação Interna:** [Modelos UML e decisões do projeto](./docs/README.md)
+* 📖 **Documentação Interna:** [Modelos UML e decisões do projeto](./docs/README.md), [roteiro de testes](./docs/roteiro-de-testes.md) e [roteiro da apresentação](./docs/apresentacao.md)
 
 ---
 

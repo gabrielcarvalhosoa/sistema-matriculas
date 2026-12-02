@@ -44,7 +44,12 @@ function desenharCabecalho() {
     el('contador-optativas').textContent =
         `${contagem[TIPO_DISCIPLINA.OPTATIVA]} / ${LIMITE_POR_TIPO[TIPO_DISCIPLINA.OPTATIVA]}`;
     el('secao-ofertas').classList.toggle('d-none', !aberto());
+    // Os contadores servem aos limites da matrícula; num semestre fechado eles confundem.
+    document.querySelectorAll('.contador').forEach((c) => c.classList.toggle('d-none', !aberto()));
 }
+
+// Ordem de exibição: ativas e efetivadas, depois não efetivadas, canceladas por último.
+const ORDEM_SITUACAO = { ativa: 0, efetivada: 0, nao_efetivada: 1, cancelada: 2 };
 
 function desenharOfertas() {
     const hoje = hojeISO();
@@ -73,8 +78,9 @@ function desenharOfertas() {
 
 function desenharMinhas() {
     const hoje = hojeISO();
-    // Ativas primeiro; canceladas por último.
-    const ordenadas = [...estado.matriculas].sort((a, b) => Number(estaAtiva(b)) - Number(estaAtiva(a)));
+    const ordenadas = [...estado.matriculas].sort((a, b) =>
+        (ORDEM_SITUACAO[a.status] - ORDEM_SITUACAO[b.status])
+        || a.oferta.disciplina.codigo.localeCompare(b.oferta.disciplina.codigo));
     preencherTabela(el('tabela-minhas'), ordenadas, (m) => {
         const regra = podeCancelar(m, estado.semestre, hoje);
         return `
@@ -98,17 +104,20 @@ function desenharConfirmacao() {
     el('botao-confirmar').classList.toggle('d-none', !aberto());
 
     const ultima = estado.notificacoes[0] ?? null;
+    const desatualizada = estaDesatualizada(ultima, estado.matriculas);
     const info = el('info-confirmacao');
-    if (!ultima) {
-        info.className = 'small mb-0 text-warning-emphasis';
-        info.textContent = aberto() ? 'Inscrição ainda não confirmada: a cobrança só é gerada depois da confirmação.' : '';
-    } else if (estaDesatualizada(ultima, estado.matriculas) && aberto()) {
-        info.className = 'small mb-0 text-warning-emphasis';
-        info.textContent = `Você alterou suas matrículas depois da última confirmação (${formatarDataHora(ultima.criada_em)}). Confirme de novo.`;
-    } else {
-        info.className = 'small mb-0 text-success';
-        info.textContent = `Inscrição confirmada em ${formatarDataHora(ultima.criada_em)}.`;
+    const mostrar = (classe, texto) => { info.className = `small mb-0 ${classe}`; info.textContent = texto; };
+
+    if (aberto()) {
+        if (!ultima) mostrar('text-warning-emphasis', 'Inscrição ainda não confirmada: a cobrança só é gerada depois da confirmação.');
+        else if (desatualizada) mostrar('text-warning-emphasis', `Você alterou suas matrículas depois da última confirmação (${formatarDataHora(ultima.criada_em)}). Confirme de novo.`);
+        else mostrar('text-success', `Inscrição confirmada em ${formatarDataHora(ultima.criada_em)}.`);
+        return;
     }
+    // Semestre fechado: só informa, sem pedir ação.
+    if (!ultima) mostrar('text-muted', 'Nenhuma inscrição foi confirmada neste semestre.');
+    else if (desatualizada) mostrar('text-warning-emphasis', `Última confirmação enviada em ${formatarDataHora(ultima.criada_em)}. Ela não inclui alterações feitas depois dessa data.`);
+    else mostrar('text-muted', `Última confirmação enviada em ${formatarDataHora(ultima.criada_em)}.`);
 }
 
 function desenhar() {

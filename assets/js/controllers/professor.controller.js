@@ -45,7 +45,9 @@ function cartaoDaTurma(oferta) {
             ? `<div class="table-responsive"><table class="table align-middle mb-0">
                    <thead class="table-light"><tr><th>Aluno</th><th>RA</th><th>E-mail</th><th>Matrícula</th></tr></thead>
                    <tbody>${linhas}</tbody></table></div>`
-            : '<div class="card-body text-center text-muted">Nenhum aluno matriculado.</div>'}
+            : `<div class="card-body text-center text-muted">${oferta.status === 'cancelada'
+                ? `Turma cancelada no encerramento por ter menos de ${MINIMO_ALUNOS} alunos.`
+                : 'Nenhum aluno matriculado.'}</div>`}
     </section>`;
 }
 

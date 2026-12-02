@@ -100,4 +100,7 @@ test('NotificacaoCobranca: resumo e detecção de confirmação desatualizada (H
     assert.equal(estaDesatualizada(n, [...iguais.slice(0, 2), { oferta_id: 3, status: 'cancelada' }]), true, 'cancelou depois');
     assert.equal(estaDesatualizada(n, [...iguais, { oferta_id: 4, status: 'ativa' }]), true, 'matriculou depois');
     assert.equal(estaDesatualizada(null, iguais), false, 'sem confirmação não está "desatualizada"');
+    const encerradas = [{ oferta_id: 1, status: 'efetivada' }, { oferta_id: 2, status: 'nao_efetivada' }, { oferta_id: 3, status: 'efetivada' }];
+    assert.equal(estaDesatualizada(n, encerradas), false, 'depois do encerramento compara com efetivadas e não efetivadas');
+    assert.equal(estaDesatualizada(n, [...encerradas, { oferta_id: 9, status: 'nao_efetivada' }]), true, 'mudança feita depois da confirmação continua aparecendo');
 });
